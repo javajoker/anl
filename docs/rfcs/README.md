@@ -12,8 +12,8 @@ This directory tracks technical and architectural Requests for Comments (RFCs) p
 | `RFC-0002` | Core Formal Grammar, Type System & Canonical IR (`v1.1`) | Layer 1 (`C1`, `C3`, `C4`) | [`RFC-0002`](./RFC-0002-core-grammar-type-system-ir.md) | [`RFC-0002 (ZH)`](../zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003` | Hybrid AOT Compiler, Orthogonal Carrier Primitives & Deterministic Lowering | Layer 2 (`T1`, `T2`, `T3`) | [`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md) | [`RFC-0003 (ZH)`](../zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004` | Open Memory Container Contracts, Atomic Composition, Trace Replay & Provenance | Layer 2 & 3 (`E1`, `T4`, `A9`) | [`RFC-0004`](./RFC-0004-memory-contracts-trace-provenance.md) | [`RFC-0004 (ZH)`](../zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
-| `RFC-0005` | Multi-Modal Interface Toolchain & Engineering Handoff Protocol | Layer 4 (`I1`) | — | — | `NEXT` |
-| `RFC-0006` | Business Package Ecosystem (`.anlp`), Dual-Axis Registry & Structured Concurrency | Layer 2 & 3 (`E2`, `T2`) | — | — | `PLANNED` |
+| `RFC-0005` | Multi-Modal Interface Toolchain, Handoff Gate & Human/AI Closed-Loop Workflows | Layer 4 (`I1`, `T4`) | [`RFC-0005`](./RFC-0005-interface-toolchain-handoff.md) | [`RFC-0005 (ZH)`](../zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
+| `RFC-0006` | Business Package Ecosystem (`.anlp`), Dual-Axis Registry & Structured Concurrency | Layer 2 & 3 (`E2`, `T2`) | — | — | `NEXT` |
 
 ## RFC Lifecycle States
 

@@ -24,7 +24,7 @@ ANL 在架构上清晰隔离以下四类能力：
 [x] 1. 讨论  -->  [x] 2. 评审  -->  [x] 3. 决议（需求基线 v1.0 已冻结）
                                                 |
                                                 v
-[>] 4. 设计（RFC-0001..0004 已通过 | 下一步：RFC-0005） -->  [ ] 5. 执行  -->  [ ] 6. 实现
+[>] 4. 设计（RFC-0001..0005 已通过 | 下一步：RFC-0006） -->  [ ] 5. 执行  -->  [ ] 6. 实现
 ```
 
 - **已冻结基线**：[需求基线决议 v1.0](./docs/zh/01-requirements-baseline-v1.0.md)（英文权威版：[`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md)）
@@ -33,7 +33,8 @@ ANL 在架构上清晰隔离以下四类能力：
   - [`RFC-0002`（`v1.1`）— 核心形式文法、类型系统与规范 IR](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md)（英文权威版：[`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)）
   - [`RFC-0003` — 混合 AOT 编译器、正交载体原语与确定性下沉编译](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)（英文权威版：[`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)）
   - [`RFC-0004` — 开放记忆容器契约、混合原子组合、轨迹重放与血缘溯源](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md)（英文权威版：[`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)）
-- **后续设计 RFC**：`RFC-0005`（外围多模态接口工具链） → `RFC-0006`（`.anlp` 业务包生态、双轴仓库与结构化确定性并发）
+  - [`RFC-0005` — 外围多模态接口工具链、工程交接闸门与人机闭环工作流](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md)（英文权威版：[`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md)）
+- **收官设计 RFC**：`RFC-0006`（`.anlp` 业务包生态、双轴依赖仓库与结构化确定性并发）
 
 ---
 
@@ -69,7 +70,8 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
 | `RFC-0002`：核心形式文法、类型系统与规范 IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`：混合 AOT 编译器与正交载体原语 | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004`：开放记忆契约、原子组合与轨迹重放 | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
-| 设计 RFC 索引（含 `RFC-0005..0006` 规划） | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
+| `RFC-0005`：外围接口工具链、交接闸门与人机闭环 | [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md) | [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
+| 设计 RFC 索引（`RFC-0006` 待收官） | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
 

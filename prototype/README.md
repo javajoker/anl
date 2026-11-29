@@ -15,7 +15,7 @@ See [Governance & Prototype Volatility Policy](../docs/en/00-governance-and-proc
 | `prototype/core/` | Layer 1: ANL Language Core | `READY-FOR-PROTOTYPE` | Python *(initial throwaway prototype per RFC-0002)* | Formal grammar parser, bijective Canonical IR (`anl.ir/v1`), static type/domain/purity verifier, `anl.diag/v1` emitter |
 | `prototype/compiler/` | Layer 2: Compiler & Runtime | `READY-FOR-PROTOTYPE` | Python / Rust target lowering *(per RFC-0003)* | Hybrid AOT lowering (`anl.ir/v1` → Rust/LLVM/WASM), orthogonal `Hit/Miss/Reject` carrier ABI, `anl.bundle/v1` Dual-Axis Manifest |
 | `prototype/stdlib/` | Layer 3: Stdlib & Eng. Suite | `READY-FOR-PROTOTYPE` | Python / Rust *(per RFC-0004)* | Open 4-axis memory trait registry, foundational containers (`ExactStore`, `TraceLog`, `WorkingBuffer`, `SemanticMemory`, `LatentMemory`), `atomic` runtime, event bus & pluggable suites |
-| `prototype/interface/` | Layer 4: Interface Toolchain | `CONCEPT` | *Undecided (awaits RFC-0005)* | Cognitive alignment adapters, MCP/API/binary bridges, Engineering Handoff Gate validator |
+| `prototype/interface/` | Layer 4: Interface Toolchain | `READY-FOR-PROTOTYPE` | Python / MCP *(per RFC-0005)* | Cognitive alignment adapters, `anl.handoff/v1` gate, MCP/API/binary `ToolRef` bridges with record/replay stubs, human-in-the-loop `anl.debug_feedback/v1` loop |
 
 ---
 

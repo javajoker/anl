@@ -24,7 +24,7 @@ ANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[>] 4. Design (RFC-0001..0004 ACCEPTED | Next: RFC-0005)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+[>] 4. Design (RFC-0001..0005 ACCEPTED | Next: RFC-0006)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
@@ -33,7 +33,8 @@ ANL establishes a strict architectural boundary between:
   - [`RFC-0002` (`v1.1`) — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
   - [`RFC-0003` — Hybrid AOT Compiler, Orthogonal Carrier Primitives & Deterministic Lowering](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)
   - [`RFC-0004` — Open Memory Container Contracts, Atomic Composition, Trace Replay & Provenance](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)
-- **Upcoming Design RFCs**: `RFC-0005` (Multi-Modal Interface Toolchain) → `RFC-0006` (`.anlp` Business Package Ecosystem & Structured Concurrency)
+  - [`RFC-0005` — Multi-Modal Interface Toolchain, Handoff Gate & Human/AI Closed-Loop Workflows](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md)
+- **Final Design RFC**: `RFC-0006` (`.anlp` Business Package Ecosystem, Dual-Axis Registry & Structured Concurrency)
 
 ---
 
@@ -69,7 +70,8 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | `RFC-0002`: Core Grammar, Type System & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`: Hybrid AOT Compiler & Carrier Primitives | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004`: Open Memory Contracts, Atomics & Trace Replay | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
-| Design RFCs Index (`RFC-0005..0006` Planned) | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
+| `RFC-0005`: Interface Toolchain, Handoff & Closed-Loop Debug | [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md) | [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
+| Design RFCs Index (`RFC-0006` Next) | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
 
