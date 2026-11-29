@@ -5,7 +5,7 @@
 - **Version**: `1.0`
 - **Authoritative Edition**: English (`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`)
 - **Companion Chinese Edition**: [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](../zh/rfcs/RFC-0005-interface-toolchain-handoff.md)
-- **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [`RFC-0002 (v1.1)`](./RFC-0002-core-grammar-type-system-ir.md), [`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md), [`RFC-0004`](./RFC-0004-memory-contracts-trace-provenance.md)
+- **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [`RFC-0002 (v1.2)`](./RFC-0002-core-grammar-type-system-ir.md), [`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md), [`RFC-0004`](./RFC-0004-memory-contracts-trace-provenance.md)
 - **Requirements Covered**: `I1` (Multi-Modal Adaptation & Cognitive Alignment), `T4` (Interface Attribution), `A8`–`A10` (AI Self-Driving & Human-in-the-Loop Debug Workflows)
 - **Resolved Date**: `2026-11-29`
 

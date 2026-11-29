@@ -2,7 +2,7 @@
 
 - **RFC 编号**：`RFC-0002`
 - **状态**：`ACCEPTED`（已决议通过）
-- **版本**：`1.1` *（依据 `RFC-0004` 修订：开放 `MemTrait` 与增补 `atomic` 原子元语）*
+- **版本**：`1.2` *（依据 `RFC-0004` 与 `RFC-0006` 修订：开放 `MemTrait`、增补 `atomic`、`pkg` 导入与 `par ... join`）*
 - **权威版本**：英文版 [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](../../rfcs/RFC-0002-core-grammar-type-system-ir.md)（如存在语义分歧，以英文版为准）
 - **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[需求基线决议 v1.0](../01-requirements-baseline-v1.0.md)
 - **覆盖需求**：`C1`、`C3`、`C4`、`C5`、`A1`–`A10`、`T1`（静态纯度分级）、`T2`（逻辑内容哈希）
@@ -31,9 +31,9 @@ ANL 为每一个语义单元定义两种严格同构的表示形态：
 ### 2.1 词法规则
 ```ebnf
 UNIT_REF    ::= '"' [a-z][a-z0-9_.]* '@' [0-9]+ '.' [0-9]+ '.' [0-9]+ '"'
+NODE_ID     ::= 'n' [0-9]+                  (* 保留 SSA 绑定符；词法优先级高于 IDENT *)
+CONTRACT_ID ::= 'c_' [a-zA-Z0-9_]+          (* 保留契约编号符；词法优先级高于 IDENT *)
 IDENT       ::= [a-zA-Z_][a-zA-Z0-9_]*
-NODE_ID     ::= 'n' [0-9]+
-CONTRACT_ID ::= 'c_' [a-zA-Z0-9_]+
 SEAM_ID     ::= '"' 's_' [a-zA-Z0-9_]+ '"'
 INT64       ::= '-'? [0-9]+
 FLOAT64     ::= '-'? [0-9]+ '.' [0-9]+
@@ -60,9 +60,12 @@ Tier         ::= 'A' | 'B' | 'C'
 
 DepsBlock    ::= 'deps' '{' DepEntry* '}'
 DepEntry     ::= 'unit' UNIT_REF ':' Domain '(' TypeList? ')' '->' Type ';'
+               | 'pkg' PKG_SYMBOL ':' Domain '(' TypeList? ')' '->' Type ';'
                | 'carrier' STRING ':' 'CarrierRef' '<' Type ',' Type '>' ';'
                | 'mem' STRING ':' 'MemHandle' '<' MemTrait ',' Type '>' ';'
                | 'tool' STRING ':' 'ToolRef' '<' Type ',' Type '>' ';'
+
+PKG_SYMBOL   ::= '"' [a-z][a-z0-9_./-]* '@' [0-9]+ '.' [0-9]+ '.' [0-9]+ '::' [a-zA-Z_][a-zA-Z0-9_]* '"'
 
 (* 开放可扩展记忆 Trait 标识，受 RFC-0004 四维能力画像约束；
    标准库预置 ExactStore, WorkingBuffer, SemanticMemory, TraceLog, LatentMemory *)
@@ -128,7 +131,7 @@ PredAtom     ::= 'forall' IDENT 'in' INT64 '..' INT64 ':' '(' PredExpr ')'
                | Literal
                | '(' PredExpr ')'
 
-PathExpr     ::= IDENT ('.' IDENT)*
+PathExpr     ::= (NODE_ID | IDENT) ('.' IDENT)*
 Literal      ::= INT64 | FLOAT64 | BOOL | STRING
 ```
 
@@ -158,6 +161,7 @@ Expr         ::= PureOpExpr
                | LoopExpr
                | TryExpr
                | AtomicExpr
+               | ParExpr
                | InferExpr
                | SeamExpr
                | FrameOpExpr
@@ -168,7 +172,7 @@ OpName       ::= 'add' | 'sub' | 'mul' | 'div' | 'mod' | 'neg'
                | 'eq' | 'ne' | 'lt' | 'le' | 'gt' | 'ge'
                | 'and' | 'or' | 'not' | 'len' | 'concat' | 'const'
 
-CallExpr     ::= 'call' UNIT_REF '(' AtomList? ')'
+CallExpr     ::= 'call' (UNIT_REF | PKG_SYMBOL) '(' AtomList? ')'
 ConstructExpr::= 'record' '.' IDENT '{' FieldInitList? '}'
                | 'sum' '.' IDENT '.' IDENT '(' Atom? ')'
                | 'seq' '[' AtomList? ']'
@@ -190,6 +194,11 @@ FinallyClause::= 'finally' '{' Stmt* '}'
 AtomicExpr   ::= 'atomic' '(' MemRefList ')' BlockBody OnAbortClause?
 MemRefList   ::= STRING (',' STRING)*
 OnAbortClause::= 'on_abort' '(' IDENT ')' BlockBody
+
+(* 结构化确定性 Fork-Join 并行原语 —— 受 RFC-0006 约束 *)
+ParExpr      ::= 'par' '{' ParBranch+ '}' 'join' '(' IdentList ')' '=>' Expr
+ParBranch    ::= IDENT ':' Type '=' Expr ';'
+IdentList    ::= IDENT (',' IDENT)*
 
 (* 显式概率推理原语 —— 类比 Math.random() *)
 InferExpr    ::= 'infer' '.' 'seeded' '(' NamedArgList ')'
@@ -228,7 +237,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 | 操作类别 | 单元最低域要求 | 说明 |
 | :--- | :--- | :--- |
-| `PureOpExpr`、`ConstructExpr`、`FieldExpr`、`MatchExpr`、`LoopExpr`、`AssertStmt`、`TryExpr`、调用 `pure` 单元 | `pure` | 满足 Tier A 资格，零 AI 运行时依赖 |
+| `PureOpExpr`、`ConstructExpr`、`FieldExpr`、`MatchExpr`、`LoopExpr`、`ParExpr` *（域取分支上界）*、`AssertStmt`、`TryExpr`、调用 `pure` 单元/包 | `pure` | 满足 Tier A 资格，零 AI 运行时依赖 |
 | `MemOpExpr`、`AtomicExpr`、`tool.project`、调用 `effect` 单元 | `effect` | 在给定显式外部/记忆状态下完全确定 |
 | `InferExpr`（`infer.seeded` / `infer.sample`）、`SeamExpr`、`frame.value`、调用 `stochastic` 单元 | `stochastic` | 显式概率推理与载体域 |
 
@@ -275,6 +284,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
   "tier": "B",
   "deps": {
     "units": [ ... ],
+    "packages": [ ... ],
     "carriers": [ ... ],
     "memories": [ ... ],
     "tools": [ ... ]
@@ -330,3 +340,13 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 2. **双射 Canonical IR 转换器**：验证 `.anl ↔ Canonical IR JSON` 无损互转及剥离 `@ai-hint`/`@doc` 的确定性 `logical_hash`；
 3. **静态检查器**：SSA 单赋值支配检查、强静态类型检查、计算域偏序与 Tier A/B/C 纯度校验；
 4. **结构化诊断输出（`anl.diag/v1`）** 与可插拔 SMT 契约校验接口。
+
+---
+
+## 7. 修订历史
+
+| 版本 | 日期 | 摘要 |
+| :--- | :--- | :--- |
+| `1.0` | `2026-11-29` | 初始冻结核心形式文法、类型系统、双注释（`@ai-hint`/`@doc`）及规范 IR（`anl.ir/v1`）。 |
+| `1.1` | `2026-11-29` | 依据 `RFC-0004`：将封闭 `MemKind` 枚举放开为开放 `MemTrait` 标识，并增补 `atomic(...) [on_abort (...)]` 原语。 |
+| `1.2` | `2026-11-29` | 依据 `RFC-0006` 与全库审计：补充 `pkg` 包导入、`par ... join` 结构化并发原语、`anl.ir/v1` 中 `deps.packages` 字段、明确 `NODE_ID`/`CONTRACT_ID` 词法优先级，并在 `PathExpr` 中支持 `NODE_ID`。 |

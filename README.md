@@ -24,17 +24,18 @@ ANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[>] 4. Design (RFC-0001..0005 ACCEPTED | Next: RFC-0006)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+[x] 4. Design (RFC-0001..0006 ALL ACCEPTED)  -->  [>] 5. Execution Planning  -->  [ ] 6. Prototype Implementation
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
-- **Accepted Design RFCs**:
+- **Accepted Design RFCs (`RFC-0001`–`RFC-0006` — Stage 4 Complete)**:
   - [`RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)
-  - [`RFC-0002` (`v1.1`) — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
+  - [`RFC-0002` (`v1.2`) — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
   - [`RFC-0003` — Hybrid AOT Compiler, Orthogonal Carrier Primitives & Deterministic Lowering](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)
   - [`RFC-0004` — Open Memory Container Contracts, Atomic Composition, Trace Replay & Provenance](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)
   - [`RFC-0005` — Multi-Modal Interface Toolchain, Handoff Gate & Human/AI Closed-Loop Workflows](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md)
-- **Final Design RFC**: `RFC-0006` (`.anlp` Business Package Ecosystem, Dual-Axis Registry & Structured Concurrency)
+  - [`RFC-0006` — Business Package Ecosystem (`.anlp`), Dual-Axis Registry & Structured Concurrency](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md)
+- **Scenarios & Execution Reference**: [Scenarios & Application Reference Guide](./docs/en/04-scenarios-and-application-guide.md) (self-contained entry guide for Stage 5/6)
 
 ---
 
@@ -64,14 +65,16 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | :--- | :--- | :--- | :--- |
 | Governance & Engineering Process | [`docs/en/00-governance-and-process.md`](./docs/en/00-governance-and-process.md) | [`docs/zh/00-governance-and-process.md`](./docs/zh/00-governance-and-process.md) | `BASELINE` |
 | Requirements Baseline Resolution v1.0 | [`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md) | [`docs/zh/01-requirements-baseline-v1.0.md`](./docs/zh/01-requirements-baseline-v1.0.md) | `RESOLVED / BASELINE` |
-| Bilingual Precision Glossary | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
-| Conceptual Architecture & Roadmap | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
+| Bilingual Precision Glossary (`v1.1`) | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
+| Conceptual Architecture & Roadmap (`v1.1`) | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
+| Scenarios & Application Reference Guide | [`docs/en/04-scenarios-and-application-guide.md`](./docs/en/04-scenarios-and-application-guide.md) | [`docs/zh/04-scenarios-and-application-guide.md`](./docs/zh/04-scenarios-and-application-guide.md) | `REFERENCE` |
 | `RFC-0001`: AI-Native Paradigm & Characteristics | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
-| `RFC-0002`: Core Grammar, Type System & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
+| `RFC-0002` (`v1.2`): Core Grammar, Types & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`: Hybrid AOT Compiler & Carrier Primitives | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004`: Open Memory Contracts, Atomics & Trace Replay | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
 | `RFC-0005`: Interface Toolchain, Handoff & Closed-Loop Debug | [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md) | [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
-| Design RFCs Index (`RFC-0006` Next) | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
+| `RFC-0006`: `.anlp` Package Ecosystem & Structured Concurrency | [`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md) | [`docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md) | `ACCEPTED` |
+| Design RFCs Index | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `COMPLETE` |
 
 ---
 

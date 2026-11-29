@@ -61,20 +61,23 @@
 
 ```text
 docs/
-├── en/                                  # 权威英文文档（Canonical Source of Truth）
-│   ├── 00-governance-and-process.md     # 本文档英文版
-│   ├── 01-requirements-baseline-v1.0.md # 冻结的需求基线决议 v1.0
-│   ├── 02-glossary-and-terminology.md   # 权威双语精确术语表
-│   └── 03-architecture-and-prototype-roadmap.md
-├── zh/                                  # 同步中文配套文档（与 en/ 一一对应）
-│   ├── 00-governance-and-process.md
-│   ├── 01-requirements-baseline-v1.0.md
-│   ├── 02-glossary-and-terminology.md
-│   └── 03-architecture-and-prototype-roadmap.md
-└── rfcs/                                # 设计与技术 RFC（自阶段 4 起沉淀）
+├── en/                                       # 权威英文文档（Canonical Source of Truth）
+│   ├── 00-governance-and-process.md          # 本文档英文版
+│   ├── 01-requirements-baseline-v1.0.md      # 冻结的需求基线决议 v1.0
+│   ├── 02-glossary-and-terminology.md        # 权威双语精确术语表
+│   ├── 03-architecture-and-prototype-roadmap.md
+│   └── 04-scenarios-and-application-guide.md # 典型场景与原型实现参考指南
+├── rfcs/                                     # 权威英文设计 RFC（RFC-0001..0006）
+└── zh/                                       # 同步中文配套文档（与 en/ 及 rfcs/ 一一对应）
+    ├── 00-governance-and-process.md
+    ├── 01-requirements-baseline-v1.0.md
+    ├── 02-glossary-and-terminology.md
+    ├── 03-architecture-and-prototype-roadmap.md
+    ├── 04-scenarios-and-application-guide.md
+    └── rfcs/                                 # 同步中文配套 RFC
 ```
 
 ### 同步规则
-- 任何规范性修改**必须**以 `docs/en/` 为准优先更新（或在同一提交中同步更新 `docs/en/` 与 `docs/zh/`）。
+- 任何规范性修改**必须**以 `docs/en/` 或 `docs/rfcs/` 为准优先更新（或在同一提交中同步更新 `docs/zh/`）。
 - 每份文档在文首标明 **文档状态**、**版本号** 与 **权威版本路径**。
 - 冻结基线（如 `v1.0`）发生修订时，需清晰递增版本号并在修订记录中注明变更原因。

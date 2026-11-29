@@ -4,7 +4,7 @@
 - **状态**：`ACCEPTED`（已决议通过）
 - **版本**：`1.0`
 - **权威版本**：英文版 [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](../../rfcs/RFC-0005-interface-toolchain-handoff.md)（如存在语义分歧，以英文版为准）
-- **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[`RFC-0002 (v1.1)`](./RFC-0002-core-grammar-type-system-ir.md)、[`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)、[`RFC-0004`](./RFC-0004-memory-contracts-trace-provenance.md)
+- **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[`RFC-0002 (v1.2)`](./RFC-0002-core-grammar-type-system-ir.md)、[`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)、[`RFC-0004`](./RFC-0004-memory-contracts-trace-provenance.md)
 - **覆盖需求**：`I1`（多模态适配与认知对齐）、`T4`（接口层归因）、`A8`–`A10`（AI 自驱与人类业务 Debug 闭环）
 - **决议日期**：`2026-11-29`
 

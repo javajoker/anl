@@ -2,7 +2,7 @@
 
 - **RFC ID**: `RFC-0002`
 - **Status**: `ACCEPTED`
-- **Version**: `1.1` *(Updated per `RFC-0004`: open `MemTrait` & `atomic` primitive)*
+- **Version**: `1.2` *(Updated per `RFC-0004` & `RFC-0006`: open `MemTrait`, `atomic`, `pkg` import, `par ... join`)*
 - **Authoritative Edition**: English (`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`)
 - **Companion Chinese Edition**: [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](../zh/rfcs/RFC-0002-core-grammar-type-system-ir.md)
 - **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [Requirements Baseline v1.0](../en/01-requirements-baseline-v1.0.md)
@@ -32,9 +32,9 @@ All whitespace (spaces, tabs, newlines) serves strictly as token separation and 
 ### 2.1 Lexical Rules
 ```ebnf
 UNIT_REF    ::= '"' [a-z][a-z0-9_.]* '@' [0-9]+ '.' [0-9]+ '.' [0-9]+ '"'
+NODE_ID     ::= 'n' [0-9]+                  (* Reserved SSA binding token; takes lexer precedence over IDENT *)
+CONTRACT_ID ::= 'c_' [a-zA-Z0-9_]+          (* Reserved contract token; takes lexer precedence over IDENT *)
 IDENT       ::= [a-zA-Z_][a-zA-Z0-9_]*
-NODE_ID     ::= 'n' [0-9]+
-CONTRACT_ID ::= 'c_' [a-zA-Z0-9_]+
 SEAM_ID     ::= '"' 's_' [a-zA-Z0-9_]+ '"'
 INT64       ::= '-'? [0-9]+
 FLOAT64     ::= '-'? [0-9]+ '.' [0-9]+
@@ -61,9 +61,12 @@ Tier         ::= 'A' | 'B' | 'C'
 
 DepsBlock    ::= 'deps' '{' DepEntry* '}'
 DepEntry     ::= 'unit' UNIT_REF ':' Domain '(' TypeList? ')' '->' Type ';'
+               | 'pkg' PKG_SYMBOL ':' Domain '(' TypeList? ')' '->' Type ';'
                | 'carrier' STRING ':' 'CarrierRef' '<' Type ',' Type '>' ';'
                | 'mem' STRING ':' 'MemHandle' '<' MemTrait ',' Type '>' ';'
                | 'tool' STRING ':' 'ToolRef' '<' Type ',' Type '>' ';'
+
+PKG_SYMBOL   ::= '"' [a-z][a-z0-9_./-]* '@' [0-9]+ '.' [0-9]+ '.' [0-9]+ '::' [a-zA-Z_][a-zA-Z0-9_]* '"'
 
 (* Open extensible memory trait identifier governed by RFC-0004 4-axis capability profiles;
    standard built-ins include ExactStore, WorkingBuffer, SemanticMemory, TraceLog, LatentMemory *)
@@ -129,7 +132,7 @@ PredAtom     ::= 'forall' IDENT 'in' INT64 '..' INT64 ':' '(' PredExpr ')'
                | Literal
                | '(' PredExpr ')'
 
-PathExpr     ::= IDENT ('.' IDENT)*
+PathExpr     ::= (NODE_ID | IDENT) ('.' IDENT)*
 Literal      ::= INT64 | FLOAT64 | BOOL | STRING
 ```
 
@@ -159,6 +162,7 @@ Expr         ::= PureOpExpr
                | LoopExpr
                | TryExpr
                | AtomicExpr
+               | ParExpr
                | InferExpr
                | SeamExpr
                | FrameOpExpr
@@ -169,7 +173,7 @@ OpName       ::= 'add' | 'sub' | 'mul' | 'div' | 'mod' | 'neg'
                | 'eq' | 'ne' | 'lt' | 'le' | 'gt' | 'ge'
                | 'and' | 'or' | 'not' | 'len' | 'concat' | 'const'
 
-CallExpr     ::= 'call' UNIT_REF '(' AtomList? ')'
+CallExpr     ::= 'call' (UNIT_REF | PKG_SYMBOL) '(' AtomList? ')'
 ConstructExpr::= 'record' '.' IDENT '{' FieldInitList? '}'
                | 'sum' '.' IDENT '.' IDENT '(' Atom? ')'
                | 'seq' '[' AtomList? ']'
@@ -191,6 +195,11 @@ FinallyClause::= 'finally' '{' Stmt* '}'
 AtomicExpr   ::= 'atomic' '(' MemRefList ')' BlockBody OnAbortClause?
 MemRefList   ::= STRING (',' STRING)*
 OnAbortClause::= 'on_abort' '(' IDENT ')' BlockBody
+
+(* Structured Deterministic Fork-Join Parallelism — governed by RFC-0006 *)
+ParExpr      ::= 'par' '{' ParBranch+ '}' 'join' '(' IdentList ')' '=>' Expr
+ParBranch    ::= IDENT ':' Type '=' Expr ';'
+IdentList    ::= IDENT (',' IDENT)*
 
 (* Explicit Stochastic Primitives — analogous to Math.random() *)
 InferExpr    ::= 'infer' '.' 'seeded' '(' NamedArgList ')'
@@ -229,7 +238,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 | Operation Category | Minimum Required Unit Domain | Notes |
 | :--- | :--- | :--- |
-| `PureOpExpr`, `ConstructExpr`, `FieldExpr`, `MatchExpr`, `LoopExpr`, `AssertStmt`, `TryExpr`, calling `pure` unit | `pure` | Tier A eligible; zero AI runtime dependency |
+| `PureOpExpr`, `ConstructExpr`, `FieldExpr`, `MatchExpr`, `LoopExpr`, `ParExpr` *(domain = max of branches)*, `AssertStmt`, `TryExpr`, calling `pure` unit/pkg | `pure` | Tier A eligible; zero AI runtime dependency |
 | `MemOpExpr`, `AtomicExpr`, `tool.project`, calling `effect` unit | `effect` | Deterministic given explicit external/memory state |
 | `InferExpr` (`infer.seeded` / `infer.sample`), `SeamExpr`, `frame.value`, calling `stochastic` unit | `stochastic` | Explicit neural/carrier domain |
 
@@ -276,6 +285,7 @@ Every `try` block guarantees deterministic execution of its `finally` block rega
   "tier": "B",
   "deps": {
     "units": [ ... ],
+    "packages": [ ... ],
     "carriers": [ ... ],
     "memories": [ ... ],
     "tools": [ ... ]
@@ -331,3 +341,13 @@ To empirically stress-test `RFC-0002` before advancing to `RFC-0003` (Hybrid AOT
 2. **Bijective Canonical IR Converter** (`anl -> Canonical IR JSON -> anl` round-trip verification + `logical_hash` excluding `@ai-hint` / `@doc`);
 3. **Static Verifier**: SSA dominance & single-assignment check, strong type & refinement well-formedness check, Domain Lattice & Tier A/B/C purity enforcement;
 4. **Structured Diagnostic Emitter** (`anl.diag/v1`) + pluggable SMT contract verification hook (e.g., Z3 for decidable `Spec` contracts).
+
+---
+
+## 7. Revision History
+
+| Version | Date | Summary |
+| :--- | :--- | :--- |
+| `1.0` | `2026-11-29` | Initial frozen Core Formal Grammar, Type System, Dual Comments (`@ai-hint`/`@doc`), and Canonical IR (`anl.ir/v1`). |
+| `1.1` | `2026-11-29` | Per `RFC-0004`: replaced closed `MemKind` enum with open `MemTrait` identifier and added `atomic(...) [on_abort (...)]` primitive. |
+| `1.2` | `2026-11-29` | Per `RFC-0006` & consistency audit: added `pkg` dependency import, `par ... join` structured concurrency primitive, `deps.packages` in `anl.ir/v1`, explicit lexer precedence for `NODE_ID`/`CONTRACT_ID`, and `NODE_ID` support in `PathExpr`. |

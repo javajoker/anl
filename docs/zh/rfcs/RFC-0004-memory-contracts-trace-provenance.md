@@ -4,7 +4,7 @@
 - **状态**：`ACCEPTED`（已决议通过）
 - **版本**：`1.0`
 - **权威版本**：英文版 [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](../../rfcs/RFC-0004-memory-contracts-trace-provenance.md)（如存在语义分歧，以英文版为准）
-- **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[`RFC-0002 (v1.1)`](./RFC-0002-core-grammar-type-system-ir.md)、[`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)
+- **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[`RFC-0002 (v1.2)`](./RFC-0002-core-grammar-type-system-ir.md)、[`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)
 - **覆盖需求**：`E1`、`T4`、`A9`，以及 `E2` 运行时事件钩子与面向未来的记忆扩展能力
 - **决议日期**：`2026-11-29`
 
@@ -14,7 +14,7 @@
 
 若在语言本体文法中将记忆类型写死为封闭枚举，未来一旦涌现新型 AI 记忆范式（如持久 KV-Cache 池、测试时训练快权重、时序衰减情景记忆或 CRDT 多智能体黑板），核心文法将被迫破坏性修改。
 
-因此，层 1（`RFC-0002 v1.1`）采用**开放的 `MemHandle<Trait, T>` 契约模型**，由**四维正交数学能力轴**刻画。所有标准库与第三方 `.anlp` 记忆容器必须声明其机器可读的**记忆能力画像（Memory Capability Profile）**：
+因此，层 1（`RFC-0002 v1.1+`）采用**开放的 `MemHandle<Trait, T>` 契约模型**，由**四维正交数学能力轴**刻画。所有标准库与第三方 `.anlp` 记忆容器必须声明其机器可读的**记忆能力画像（Memory Capability Profile）**：
 
 | 能力轴 | 取值空间 | 静态与运行期保证 |
 | :--- | :--- | :--- |
@@ -45,7 +45,7 @@
 
 当 AI 程序员在同一步业务中混合读写多个记忆容器（例如同时修改 `ExactStore`、追加 `TraceLog`、更新 `WorkingBuffer` 并写入 `SemanticMemory`）时，若中途触发异常（`BoundExceeded`、`HallucinationDrift`、`CarrierFailure`），缺乏原子元语将导致**状态撕裂（Torn State）**并破坏确定性重放。
 
-### 3.1 语言层极简元语（`RFC-0002 v1.1`）
+### 3.1 语言层极简元语（`RFC-0002 v1.1+`）
 ```anl
 n_res: OutType = atomic(m_exact, m_buf, m_trace) {
   ... // 在单一逻辑事务下混合读写多个记忆容器

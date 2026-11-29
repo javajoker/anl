@@ -61,20 +61,23 @@ Every module inside `prototype/` is governed by an explicit **Lifecycle Maturity
 
 ```text
 docs/
-├── en/                                  # Canonical / Authoritative English Docs
-│   ├── 00-governance-and-process.md     # This document
-│   ├── 01-requirements-baseline-v1.0.md # Frozen Requirements Baseline v1.0
-│   ├── 02-glossary-and-terminology.md   # Authoritative Bilingual Terminology
-│   └── 03-architecture-and-prototype-roadmap.md
-├── zh/                                  # Mirrored Chinese Companion Docs (synced with en/)
-│   ├── 00-governance-and-process.md
-│   ├── 01-requirements-baseline-v1.0.md
-│   ├── 02-glossary-and-terminology.md
-│   └── 03-architecture-and-prototype-roadmap.md
-└── rfcs/                                # Design & Technical RFCs (from Stage 4 onward)
+├── en/                                       # Canonical / Authoritative English Docs
+│   ├── 00-governance-and-process.md          # This document
+│   ├── 01-requirements-baseline-v1.0.md      # Frozen Requirements Baseline v1.0
+│   ├── 02-glossary-and-terminology.md        # Authoritative Bilingual Terminology
+│   ├── 03-architecture-and-prototype-roadmap.md
+│   └── 04-scenarios-and-application-guide.md # End-to-End Scenarios & Implementation Reference
+├── rfcs/                                     # Canonical English Design RFCs (RFC-0001..0006)
+└── zh/                                       # Mirrored Chinese Companion Docs (synced with en/ & rfcs/)
+    ├── 00-governance-and-process.md
+    ├── 01-requirements-baseline-v1.0.md
+    ├── 02-glossary-and-terminology.md
+    ├── 03-architecture-and-prototype-roadmap.md
+    ├── 04-scenarios-and-application-guide.md
+    └── rfcs/                                 # Mirrored Chinese Design RFCs
 ```
 
 ### Synchronization Rule
-- Any normative change **must** be authored in `docs/en/` first (or updated simultaneously with `docs/zh/` in the same commit).
+- Any normative change **must** be authored in `docs/en/` or `docs/rfcs/` first (or updated simultaneously with `docs/zh/` in the same commit).
 - Every document carries a **Document Status**, **Version**, and **Last Resolved Date** in its header block.
 - When a frozen baseline (e.g., `v1.0`) is revised, increment the version cleanly and record the change rationale in the document's Revision History.

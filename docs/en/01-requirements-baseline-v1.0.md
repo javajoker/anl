@@ -3,8 +3,8 @@
 - **Document Status**: `RESOLVED / BASELINE`
 - **Version**: `1.0`
 - **Authoritative Edition**: English (`docs/en/01-requirements-baseline-v1.0.md`)
-- **Lifecycle Stage Completed**: Discussion → Review → **Resolution**
-- **Next Stage**: Design Phase 1 — AI-Native Cognitive Paradigm & Core Language Characteristics (`RFC-0001`)
+- **Lifecycle Stage Completed**: Discussion → Review → **Resolution** → Design (`RFC-0001`–`RFC-0006` ACCEPTED)
+- **Next Stage**: Stage 5 (Execution Planning) & Stage 6 (Prototype Implementation) — see [Scenarios & Application Guide](./04-scenarios-and-application-guide.md)
 
 ---
 
@@ -186,7 +186,7 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 - **Quantitative Acceptance Criteria**:
   - Unauthorized tool/capability invocations permitted by the sandbox = `0`.
   - Configured resource/budget hard limits enforced with `100%` compliance.
-  - Delivered incrementally across Phases 1–3 (`docs/en/03-architecture-and-prototype-roadmap.md`).
+  - Delivered incrementally across Phases 1–3 ([`03-architecture-and-prototype-roadmap.md`](./03-architecture-and-prototype-roadmap.md)).
 
 ---
 
@@ -220,3 +220,4 @@ To prevent architectural sprawl, the following are explicitly declared **out of 
 | Version | Date | Summary |
 | :--- | :--- | :--- |
 | `1.0` | `2026-11-29` | Initial frozen Requirements Baseline Resolution after multi-round Discussion and Review. |
+| `1.0` *(note)* | `2026-11-29` | Deferred item `C5` formally resolved in [`RFC-0001`](../rfcs/RFC-0001-ai-native-cognitive-paradigm.md); all Design RFCs (`RFC-0001`–`RFC-0006`) accepted. |

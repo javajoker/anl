@@ -1,10 +1,10 @@
 # Conceptual Architecture & Phased Prototype Roadmap
 
-- **Document Status**: `BASELINE / LIVING ROADMAP`
-- **Version**: `1.0`
+- **Document Status**: `BASELINE / DESIGN COMPLETE`
+- **Version**: `1.1` *(Updated upon acceptance of `RFC-0001`–`RFC-0006`)*
 - **Authoritative Edition**: English (`docs/en/03-architecture-and-prototype-roadmap.md`)
 
-> **Notice**: This document establishes the conceptual system architecture derived from [Requirements Baseline v1.0](./01-requirements-baseline-v1.0.md) and defines the phased engineering roadmap and prototype workspace layout. Detailed language syntax, IR schemas, and implementation tech stacks will be resolved in dedicated Design RFCs (`docs/rfcs/`).
+> **Notice**: This document establishes the unified four-layer architecture consolidated from [Requirements Baseline v1.0](./01-requirements-baseline-v1.0.md) and accepted Design RFCs [`RFC-0001`–`RFC-0006`](../rfcs/README.md), and defines the phased engineering roadmap and prototype workspace layout for **Stage 5 (Execution)** and **Stage 6 (Implementation)**.
 
 ---
 
@@ -19,111 +19,107 @@ ANL enforces strict separation between multi-modal intent entry, formal language
             |
             v
 +-------------------------------------------------------------------------+
-|  LAYER 4: External Interface Toolchain (Independent Evolution)          |
-|   [Cognitive Alignment Module]  <-->  [Protocol / FFI / MCP Adapters]   |
-|   (May run frontier LLMs; approximates intent; iterates independently)  |
+|  LAYER 4: External Interface Toolchain (RFC-0005 — Independent)         |
+|   [4A: Cognitive Alignment & Human Debug Feedback (anl.debug_feedback)] |
+|   [4B: Protocol/MCP/Binary Bridges + Record/Replay Stubs + Control MCP] |
 +-------------------------------------------------------------------------+
             |
-            |  === Engineering Handoff Gate ===
-            |  (100% Syntactically & Statically Valid ANL Program)
+            |  === Engineering Handoff Gate (anl.handoff/v1) ===
+            |  (100% Syntactically & Statically Valid ANL; Zero Holes)
             v
 +-------------------------------------------------------------------------+
-|  LAYER 1: ANL Language Core & Programming Toolchain                     |
-|   [Immutable Specification Layer]  +  [Mutable Implementation Layer]    |
-|   - Formalizable Deterministic Kernel                                   |
-|   - Explicit Stochastic Primitive (Seeded Replay / Bounded Sampling)    |
-|   - Explicit Assertions, Exceptions & Deterministic Cleanup             |
-|   - Explicit Memory Container Types (Exact / Working / Semantic / Trace)|
+|  LAYER 1: ANL Language Core (RFC-0001, RFC-0002 v1.2)                   |
+|   [Immutable Spec] + [@ai-hint] + [Mutable Atomic SSA Impl] + [@doc]    |
+|   - Formalizable Deterministic Kernel & Refinement Types                |
+|   - Explicit Stochastic Primitive (infer.seeded / infer.sample)         |
+|   - Functional Exceptions (assert / try-catch-finally)                  |
+|   - Open Memory Trait Handles + atomic(...) + Structured par ... join   |
 +-------------------------------------------------------------------------+
             |
             v
 +-------------------------------------------------------------------------+
-|  LAYER 2: Hybrid AOT Compiler & Multi-Carrier Assembler                 |
+|  LAYER 2: Hybrid AOT Compiler & Deterministic Runtime (RFC-0003, 0004)  |
 |   [Static Verifier & Purity Classifier (Tier A / B / C)]                |
-|   [Deterministic Codegen --> Native Machine Code / WASM]                |
-|   [Carrier Assembler --> Hardcode | KG/RAG | LoRA | Distilled Sub-Model]|
-|   [Overlay Precedence Enforcer] + [Dual-Axis Version Locker]            |
-|   [Cross-Generation Recompiler & Semantics-Preserving Rewriter]         |
+|   [Deterministic Lowering --> Rust / LLVM Native / WASM32]              |
+|   [Orthogonal Carrier ABI (Hit / Miss / Reject) + Overlay Precedence]   |
+|   [Dual-Axis Bundle (.anlb) + Core Determinism Grades (D0 / D1 / D2)]   |
+|   [Neutral Recompile / Rewrite Tooling + Primitive Event Bus]           |
 +-------------------------------------------------------------------------+
             |
             v
 +-------------------------------------------------------------------------+
-|  LAYER 2 (Runtime) + LAYER 3 (Stdlib & Engineering Suite)               |
-|   [Deterministic Target Runtime]   [Explicit Memory Container Library]  |
-|   [Trace Replay & Provenance]      [Retries / Saga / Sandbox / Budgets] |
+|  LAYER 3: Stdlib, Business Suites & .anlp Ecosystem (RFC-0004, 0006)    |
+|   [Open 4-Axis Memory Containers (Exact/Trace/Working/Semantic/Latent)] |
+|   [Composable Carrier Topologies (OverlayChain/VerifyCascade/Consensus)]|
+|   [Pluggable Observability (jlog-anl) + Saga + Sandbox + anl.lock]      |
 +-------------------------------------------------------------------------+
 ```
 
 ---
 
-## 2. Composite Carrier Assembly & Release Model
+## 2. Composite Carrier Assembly & Cost-Balanced Release Model (`RFC-0003`, `RFC-0006`)
 
-To balance **iteration speed** against **runtime efficiency and energy cost** (`T1`), the compiler toolchain supports layered carrier assembly with strict precedence:
+Layer 2 supplies the uniform **`Hit / Miss / Reject`** single-carrier ABI, deterministic overlay precedence, and VRAM lazy-mount policies (`eager`, `lazy`, `on_demand_swap`). Layer 3 suites and AI programmers freely compose and benchmark topologies (`OverlayChain`, `VerifyCascade`, `ConsensusVote`, `ShadowCompare`) before locking the production configuration.
 
 ```text
-Priority (Highest -> Lowest)
-  1. Explicit Hardcoded Logic        (Minor/Patch hotfix, zero inference cost, 100% deterministic)
-  2. External KG / Rule Overlay      (Frequent knowledge updates, structured lookup)
-  3. Distilled / Fine-Tuned Matrix   (Major release optimization, compact low-energy inference)
-  4. Base Model Inference            (Open-domain fallback within declared Tier C boundaries)
+Deterministic Overlay Precedence (Highest -> Lowest)
+  1. L1 Explicit Hardcoded Logic        (Hotfix, zero inference cost, 100% deterministic)
+  2. L2 External KG / Rule Overlay      (Frequent knowledge updates, structured lookup)
+  3. L3 Distilled / Fine-Tuned Matrix   (Major release optimization, compact low-energy inference)
+  4. L4 Base Model Inference            (Open-domain fallback within declared Tier C boundaries)
 ```
 
-- **Dev Mode**: Fast feedback loop bypassing heavy weight distillation; validates contracts, deterministic paths, and assertions immediately.
-- **Release Mode**: Assembles optimal cost/latency carriers (including major-version distillation or sub-matrix training where justified) and locks the **Dual-Axis Version Manifest**.
+- **`dev` Mode**: Fast feedback loop bypassing heavy weight distillation; validates contracts, deterministic paths, and assertions immediately.
+- **`hotfix` Mode**: Reuses frozen Major Release L3 weights; incrementally rebuilds L1 hardcoded or L2 KG overlay patches in seconds.
+- **`release` Mode**: Full cost-optimal assembly including major-version distillation/sub-matrix training, fidelity gating, and Dual-Axis Bundle certification (`anl.bundle/v1`).
 
 ---
 
 ## 3. Phased Delivery Roadmap (`2.3` Resolution)
 
-While the Requirements Baseline defines the complete target vision, engineering execution is intentionally staged so each phase delivers a verifiable vertical slice:
+While all six Design RFCs (`RFC-0001`–`RFC-0006`) define the complete target architecture, engineering execution is intentionally staged into verifiable vertical slices (using scenarios from [Scenarios & Application Guide](./04-scenarios-and-application-guide.md) as golden test fixtures):
 
-### Phase 1 — Core Formal Loop & Minimal Prototype (MVP)
-- **Design Milestone**: Freeze `RFC-0001` (AI-Native Cognitive Paradigm & Core Language Characteristics) and `RFC-0002` (Core Grammar, Type System & Canonical IR).
+### Phase 1 — Core Formal Loop & Minimal End-to-End Prototype (MVP)
+- **Specs Covered**: `RFC-0001`, `RFC-0002 (v1.2)`, core subsets of `RFC-0003` & `RFC-0004`.
 - **Engineering Scope**:
-  - Formal parser, static type/contract checker, and Purity Classifier (Tier A/B/C).
-  - Deterministic kernel compilation with Tier A degeneration to traditional native/machine execution.
-  - Explicit Stochastic Primitive (Seeded Replay + Bounded Sampling) and `assert` / `Exception` / deterministic cleanup semantics.
-  - Sequential & DAG execution composition.
-  - Foundational Memory Containers (`ExactStore`, `WorkingBuffer`, `TraceLog`).
-  - Basic Deterministic Trace & Provenance logging + Dual-Axis Version Manifest format.
+  - `prototype/core/` (Python): LL(1) parser, bijective `.anl ↔ anl.ir/v1` round-tripper, metadata-excluding `logical_hash`, static SSA/Type/Domain/Purity checker, `anl.diag/v1` structured emitter, and SMT contract hook (Z3).
+  - `prototype/compiler/` (Python → Rust): Tier A deterministic lowering from `anl.ir/v1` to standalone Rust → native binary / WASM32 (zero AI runtime), plus `anl.bundle/v1` Dual-Axis Manifest generation and mock `Hit/Miss/Reject` carrier ABI.
+  - `prototype/stdlib/`: Foundational memory containers (`ExactStore`, `WorkingBuffer` with $L_{\text{eff}}$ overflow checks, `TraceLog`), `atomic(...)` staged rollback runtime, `anl.trace/v1` trace recorder, and Primitive Event Bus.
 
-### Phase 2 — Multi-Carrier Assembly, Engineering Suite & Interface MVP
-- **Design Milestone**: Carrier Assembly IR, Overlay Precedence Spec, Engineering Governance Spec, Interface Handoff Protocol.
+### Phase 2 — Multi-Carrier Assembly, `.anlp` Packages, Engineering Suites & Interface MVP
+- **Specs Covered**: Full `RFC-0003`, `RFC-0004`, `RFC-0005`, core `RFC-0006`.
 - **Engineering Scope**:
-  - Pluggable carrier compilation supporting Hardcode + KG/RAG + Adapter/LoRA attachment with enforced Overlay Precedence.
-  - `SemanticMemory` / `GraphMemory` containers with measurable capability boundary profiles ($L_{\text{eff}}$, Recall@K).
-  - Layer 3 Engineering Suite: Retry/Saga compensation patterns, least-privilege sandbox for MCP/API calls, budget circuit breakers, audit reporting.
-  - Layer 4 Interface Toolchain MVP: Natural-language cognitive alignment adapter + MCP/API bridge targeting the Engineering Handoff Gate.
+  - Pluggable L1/L2/L3 carrier builds (`dev` / `hotfix` / `release`), `OverlayChain` & `VerifyCascade` Layer 3 combinators, `SemanticMemory` / `GraphMemory` with measurable bounds.
+  - `.anlp` package builder, `Spec-Only` stubs, `anl.lock` dual-axis resolver, WASM/WIT plugin bridge, and sample `jlog-anl` observability package subscribed to the Event Bus.
+  - `prototype/interface/`: `anl.handoff/v1` validator, MCP/REST `ToolRef` bridges with mandatory Record-and-Replay I/O stubs, and MCP Toolchain Control Plane with `ESCALATE_TO_ALIGNMENT`.
 
-### Phase 3 — Composite Distillation, Concurrency & Cross-Generation Rewriting
-- **Design Milestone**: Major/Minor Composite Release Pipeline, Concurrent & Durable Execution Semantics, Program Rewriting Equivalence Spec.
+### Phase 3 — Composite Distillation, Structured Concurrency & Cross-Generation Rewriting
+- **Specs Covered**: Advanced `RFC-0003`, `RFC-0004`, `RFC-0005`, `RFC-0006`.
 - **Engineering Scope**:
-  - Full major-version distillation + minor-version KG/hardcoded overlay workflow.
-  - Multi-sub-model concurrency, asynchronous coordination, and durable checkpoint/resume execution.
-  - Automated cross-model/cross-framework **Semantics-Preserving Rewriting** validated against locked Specifications (`C4`) and regression suites.
+  - Full major-version distillation + minor-version KG/hardcoded hotfix pipeline with `on_demand_swap` VRAM lazy mounting.
+  - Structured deterministic `par ... join` concurrency with `logical_seq` replay and `LatentMemory` persistent KV-Cache / fast-weight integration under `D0` determinism.
+  - End-to-end human multi-modal debug feedback workflow (`anl.debug_feedback/v1` Path A & Path B) and automated `anl rewrite` verified against locked `spec_hash` and regression equivalence suites.
 
 ---
 
 ## 4. Prototype Workspace Structure
 
-The `prototype/` directory provides an experimental engineering workspace aligned with the four-layer architecture. In accordance with [Governance & Prototype Volatility Policy](./00-governance-and-process.md), **all prototype modules are subject to complete redesign, rewrite, or replacement** as Design RFCs mature.
+The `prototype/` directory provides an experimental engineering workspace aligned with the four-layer architecture. In accordance with [Governance & Prototype Volatility Policy](./00-governance-and-process.md), **all prototype modules are subject to complete redesign, rewrite, or replacement** during iteration.
 
 ```text
 prototype/
-├── README.md        # Prototype rules, status index & module lifecycle table
-├── core/            # Layer 1: ANL Language Core parser, IR, type & formal verifier prototypes
-├── compiler/        # Layer 2: Hybrid AOT compiler, carrier assembler, runtime & trace prototypes
-├── stdlib/          # Layer 3: Explicit memory containers & engineering governance suite prototypes
-└── interface/       # Layer 4: Multi-modal cognitive alignment & protocol adapter (MCP/API) prototypes
+├── README.md        # Prototype rules, status index & module lifecycle registry
+├── core/            # Layer 1: RFC-0002 v1.2 parser, Canonical IR, verifier & diagnostics (Python MVP)
+├── compiler/        # Layer 2: RFC-0003 Rust/WASM lowering, carrier ABI, Dual-Axis bundle & runtime
+├── stdlib/          # Layer 3: RFC-0004/0006 memory containers, atomic runtime, Event Bus & suites
+└── interface/       # Layer 4: RFC-0005 handoff gate, MCP/ToolRef record-replay stubs & debug loop
 ```
 
 ---
 
-## 5. Immediate Next Step (Entering Stage 4: Design)
+## 5. Immediate Next Step (Entering Stage 5: Execution & Stage 6: Implementation)
 
-With Requirements Baseline `v1.0` frozen, the next structured Discussion → Review → Resolution cycle is:
+With **Stage 4 (Design)** formally complete across all six accepted RFCs (`RFC-0001`–`RFC-0006`), the project is ready to enter **Stage 5 (Execution Planning)** and **Stage 6 (Phase 1 Vertical Slice Implementation)**:
 
-- **`RFC-0001`: AI-Native Cognitive Paradigm & Core Language Characteristics**
-  - Formally characterize LLM/AI inference strengths and bottlenecks.
-  - Derive the first-principles ANL language design axioms (syntax structure, context locality, specification-first layout, explicit dataflow/control-flow organization, and in-model iterative editing ergonomics).
-  - Resolve deferred item `C5` (whether lightweight trusted/untrusted markers and budget interrupt primitives belong in the Language Core).
+1. Produce a concrete **Phase 1 Execution Plan** breaking down `prototype/core/` and `prototype/compiler/` milestones and acceptance tests anchored on **Scenario 1 (Tier A pure lowering)** and **Scenario 2 (Hybrid risk unit)** in [`04-scenarios-and-application-guide.md`](./04-scenarios-and-application-guide.md).
+2. Implement and verify the `prototype/core/` Python parser + bijective `anl.ir/v1` + static checker + `anl.diag/v1` first to empirically stress-test `RFC-0002 v1.2` before building downstream layers.

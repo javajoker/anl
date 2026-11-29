@@ -5,7 +5,7 @@
 - **Version**: `1.0`
 - **Authoritative Edition**: English (`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`)
 - **Companion Chinese Edition**: [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](../zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md)
-- **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [`RFC-0002 (v1.1)`](./RFC-0002-core-grammar-type-system-ir.md), [`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)
+- **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [`RFC-0002 (v1.2)`](./RFC-0002-core-grammar-type-system-ir.md), [`RFC-0003`](./RFC-0003-hybrid-aot-compiler-carriers.md)
 - **Requirements Covered**: `E1`, `T4`, `A9`, plus `E2` runtime hooks & future-proof memory extensibility
 - **Resolved Date**: `2026-11-29`
 
@@ -15,7 +15,7 @@
 
 Hardcoding a closed enum of memory types into the core language grammar would break whenever new AI memory paradigms emerge (e.g., persistent KV-Cache banks, test-time-training fast weights, temporal decaying episodic stores, or CRDT multi-agent blackboards).
 
-Instead, Layer 1 (`RFC-0002 v1.1`) defines an **open `MemHandle<Trait, T>` contract** governed by **four orthogonal mathematical capability axes**. Every standard or third-party (`.anlp`) memory container MUST declare its machine-readable **Memory Capability Profile**:
+Instead, Layer 1 (`RFC-0002 v1.1+`) defines an **open `MemHandle<Trait, T>` contract** governed by **four orthogonal mathematical capability axes**. Every standard or third-party (`.anlp`) memory container MUST declare its machine-readable **Memory Capability Profile**:
 
 | Capability Axis | Allowed Descriptor Values | Static / Runtime Guarantee |
 | :--- | :--- | :--- |
@@ -46,7 +46,7 @@ Layer 3 Standard Library ships **4 foundational implementations + 1 reserved neu
 
 When an AI programmer mixes multiple containers inside a single business step (e.g., updating `ExactStore`, appending to `TraceLog`, updating `WorkingBuffer`, and writing to `SemanticMemory`), a mid-step exception (`BoundExceeded`, `HallucinationDrift`, `CarrierFailure`) would otherwise cause **Torn State** and break deterministic replay.
 
-### 3.1 Language Meta-Primitive Semantics (`RFC-0002 v1.1`)
+### 3.1 Language Meta-Primitive Semantics (`RFC-0002 v1.1+`)
 ```anl
 n_res: OutType = atomic(m_exact, m_buf, m_trace) {
   ... // Mixed container operations executed under a single logical transaction
