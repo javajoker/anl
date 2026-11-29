@@ -1,0 +1,74 @@
+unit "risk.assess_order@1.0.0"
+domain stochastic tier B
+
+deps {
+  unit "risk.rule_score@1.0.0" : pure (Order) -> Score;
+  pkg  "yaanl.std/jlog@1.2.0::emit" : effect (AuditEntry) -> Unit;
+  carrier "risk.model_v2"      : CarrierRef<OrderFeat, RiskOut>;
+  mem "audit_trace"            : MemHandle<TraceLog, AuditEntry>;
+}
+
+types {
+  record Order        { id: Text, amount: Float64, currency: Text };
+  record Score        { value: Float64 };
+  record OrderFeat    { order: Order, base: Score };
+  sum    Action       [ Approve | Hold | ManualReview ];
+  record RiskOut      { score: Float64, suggested_action: Action };
+  record RiskDecision { score: Float64, action: Action };
+  record AuditEntry   { id: Text };
+}
+
+spec {
+  in  order : Order where (order.amount > 0.0);
+  in  seed  : Int64;
+  out res   : RiskDecision where (res.score >= 0.0 && res.score <= 1.0);
+
+  pre  c_pre_1  : (order.currency != "");
+  post c_post_1 : (res.score >= 0.8 => res.action == Action.Hold);
+  raises [ HallucinationDrift, CarrierFailure, BoundExceeded ];
+}
+
+@ai-hint {
+  carrier_strategy: "major release via L3 LoRA sub-matrix; hotfix rules via L1/L2 overlay";
+  verify_cascade:   "route L3 scores in [0.65, 0.80] to L4 base verifier in Layer 3 suite";
+}
+
+impl {
+  n1: Score     = call "risk.rule_score@1.0.0"(order);
+  n2: OrderFeat = record.OrderFeat { order: order, base: n1 };
+
+  n3: RiskDecision = try {
+    n4: StateFrame<RiskOut> = infer.seeded(
+      carrier: "risk.model_v2",
+      input:   n2,
+      seed:    seed
+    );
+    n5: StateFrame<RiskOut> = seam "s_review_1"(n4, mode: AuditHook);
+    n6: RiskOut             = frame.value(n5);
+    n7: Float64             = field(n6, score);
+
+    assert c_hal_1 : (n7 >= 0.0 && n7 <= 1.0)
+      else raise HallucinationDrift("score_out_of_range");
+
+    n8: Bool   = ge(n7, 0.8);
+    n9: Action = field(n6, suggested_action);
+    n10: Action = match (n8) {
+      true  => Action.Hold;
+      false => n9;
+    };
+    n11: RiskDecision = record.RiskDecision { score: n7, action: n10 };
+    return n11;
+  } catch (e: HallucinationDrift | CarrierFailure) {
+    n12: RiskDecision = record.RiskDecision { score: 1.0, action: Action.Hold };
+    return n12;
+  } finally {
+    n13: Text       = field(order, id);
+    n14: AuditEntry = record.AuditEntry { id: n13 };
+    n15: Unit       = mem.append("audit_trace", n14);
+    n16: Unit       = call "yaanl.std/jlog@1.2.0::emit"(n14);
+  };
+
+  return n3;
+}
+
+@doc "Assesses order risk combining deterministic rule scoring with a seeded neural carrier; fails safe to Hold on hallucination drift and appends an immutable audit record."

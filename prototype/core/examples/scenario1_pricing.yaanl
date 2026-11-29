@@ -1,0 +1,24 @@
+unit "pricing.calc_discount@1.0.0"
+domain pure tier A
+
+spec {
+  in  amount : Float64 where (amount > 0.0);
+  in  is_vip : Bool;
+  out final  : Float64 where (final > 0.0 && final <= amount);
+  post c_post_vip : (is_vip == true => final <= amount * 0.9);
+}
+
+@ai-hint {
+  lowering_note: "pure arithmetic tier A; eligible for direct Rust/WASM native codegen";
+}
+
+impl {
+  n1: Float64 = mul(amount, 0.9);
+  n2: Float64 = match (is_vip) {
+    true  => n1;
+    false => amount;
+  };
+  return n2;
+}
+
+@doc "Computes final order price with a deterministic 10% VIP discount; provably positive and bounded by input amount."
