@@ -66,7 +66,8 @@ docs/
 │   ├── 01-requirements-baseline-v1.0.md      # Frozen Requirements Baseline v1.0
 │   ├── 02-glossary-and-terminology.md        # Authoritative Bilingual Terminology
 │   ├── 03-architecture-and-prototype-roadmap.md
-│   └── 04-scenarios-and-application-guide.md # End-to-End Scenarios & Implementation Reference
+│   ├── 04-scenarios-and-application-guide.md # End-to-End Scenarios & Implementation Reference
+│   └── 05-phase1-execution-plan.md           # Stage 5 Execution Plan (M1..M4)
 ├── rfcs/                                     # Canonical English Design RFCs (RFC-0001..0006)
 └── zh/                                       # Mirrored Chinese Companion Docs (synced with en/ & rfcs/)
     ├── 00-governance-and-process.md
@@ -74,6 +75,7 @@ docs/
     ├── 02-glossary-and-terminology.md
     ├── 03-architecture-and-prototype-roadmap.md
     ├── 04-scenarios-and-application-guide.md
+    ├── 05-phase1-execution-plan.md
     └── rfcs/                                 # Mirrored Chinese Design RFCs
 ```
 
