@@ -13,7 +13,7 @@ See [Governance & Prototype Volatility Policy](../docs/en/00-governance-and-proc
 | Module Path | Architectural Layer | Current Status | Implementation Tech Stack | Scope / Notes |
 | :--- | :--- | :--- | :--- | :--- |
 | `prototype/core/` | Layer 1: ANL Language Core | `READY-FOR-PROTOTYPE` | Python *(initial throwaway prototype per RFC-0002)* | Formal grammar parser, bijective Canonical IR (`anl.ir/v1`), static type/domain/purity verifier, `anl.diag/v1` emitter |
-| `prototype/compiler/` | Layer 2: Compiler & Runtime | `CONCEPT` | *Undecided (awaits RFC-0003)* | Hybrid AOT codegen, multi-carrier assembler, overlay precedence runtime, trace replay & dual-axis version lock |
+| `prototype/compiler/` | Layer 2: Compiler & Runtime | `READY-FOR-PROTOTYPE` | Python / Rust target lowering *(per RFC-0003)* | Hybrid AOT lowering (`anl.ir/v1` → Rust/LLVM/WASM), orthogonal `Hit/Miss/Reject` carrier ABI, `anl.bundle/v1` Dual-Axis Manifest |
 | `prototype/stdlib/` | Layer 3: Stdlib & Eng. Suite | `CONCEPT` | *Undecided (awaits RFC-0004)* | Explicit memory containers (`ExactStore`, `WorkingBuffer`, `SemanticMemory`, `TraceLog`), retries/Saga, sandbox, budgets |
 | `prototype/interface/` | Layer 4: Interface Toolchain | `CONCEPT` | *Undecided (awaits RFC-0005)* | Cognitive alignment adapters, MCP/API/binary bridges, Engineering Handoff Gate validator |
 
