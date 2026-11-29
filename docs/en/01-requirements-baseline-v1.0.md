@@ -98,15 +98,15 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 - **Quantitative Acceptance Criteria**:
   - Any implementation rewrite or recompilation targeting a new model or framework must pass `100%` of the locked Specification's static and formal checks.
 
-#### `C5` — Language-Level Primitive Security *(Status: Deferred to Design Phase)*
+#### `C5` — Language-Level Primitive Security *(Status: RESOLVED in [`RFC-0001`](../rfcs/RFC-0001-ai-native-cognitive-paradigm.md))*
 - **Qualitative Definition**:
   - Security responsibilities are partitioned across four tiers:
-    1. **Language Primitive Security** *(Deferred for evaluation during Language Design)*: Evaluate whether minimal primitives—specifically lightweight trusted-instruction vs. untrusted-data type markers and execution step/budget interrupt hooks—belong in the Language Core.
+    1. **Language Primitive Security** *(Resolved in `RFC-0001`)*: Follows the minimalist `try-catch` functional-exception paradigm—retaining minimal functional exception hooks and optional formal bound annotations in the Language Core, without imposing rigid universal security/taint policies into core syntax. How to validate inputs, enforce bounds, and handle exceptions is left flexibly to the programmer / AI-native programmer.
     2. **Runtime & Engineering Suite Security** *(In Scope — `E2`)*: Tool/MCP least-privilege sandboxing, capability authorization, rate/budget circuit breakers, audit trails.
     3. **Interface Toolchain Security** *(In Scope — `I1`)*: Multi-modal input sanitization, external authentication, protocol boundary checks.
     4. **Product & Business Risk Security** *(Out of Scope)*: Application-specific compliance, domain risk policies.
 - **Quantitative Acceptance Criteria**:
-  - Final inclusion/exclusion decision for Language Primitive Security shall be formally resolved in the Language Core Design RFC before Phase 1 compiler freeze.
+  - `100%` of retained functional exception hooks follow deterministic dispatch and cleanup semantics (`C3`, `A6`); no mandatory security-policy lock-in within the Language Core grammar.
 
 ---
 

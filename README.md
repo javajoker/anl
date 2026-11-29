@@ -24,11 +24,12 @@ ANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[ ] 4. Design (Next: RFC-0001)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+[>] 4. Design (RFC-0001 ACCEPTED | Next: RFC-0002)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
-- **Next Design Milestone**: `RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics
+- **Accepted Design RFCs**: [`RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)
+- **Next Design Milestone**: `RFC-0002` — Core Formal Grammar, Type System & Canonical IR
 
 ---
 
@@ -60,7 +61,8 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | Requirements Baseline Resolution v1.0 | [`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md) | [`docs/zh/01-requirements-baseline-v1.0.md`](./docs/zh/01-requirements-baseline-v1.0.md) | `RESOLVED / BASELINE` |
 | Bilingual Precision Glossary | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
 | Conceptual Architecture & Roadmap | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
-| Design RFCs | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `UPCOMING` |
+| `RFC-0001`: AI-Native Paradigm & Characteristics | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
+| Design RFCs Index | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
 

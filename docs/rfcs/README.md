@@ -6,13 +6,13 @@ This directory tracks technical and architectural Requests for Comments (RFCs) p
 
 ## RFC Index
 
-| RFC ID | Title | Scope | Status |
-| :--- | :--- | :--- | :--- |
-| `RFC-0001` | AI-Native Cognitive Paradigm & Core Language Characteristics | Layer 1 (`C2`, `C5`) | `PLANNED` |
-| `RFC-0002` | Core Formal Grammar, Type System & Canonical IR | Layer 1 (`C1`, `C3`, `C4`) | `PLANNED` |
-| `RFC-0003` | Hybrid AOT Compiler, Multi-Carrier Assembly & Overlay Precedence | Layer 2 (`T1`, `T2`) | `PLANNED` |
-| `RFC-0004` | Explicit Memory Container Contracts & Runtime Trace/Provenance | Layer 2 & 3 (`E1`, `T4`) | `PLANNED` |
-| `RFC-0005` | Multi-Modal Interface Toolchain & Engineering Handoff Protocol | Layer 4 (`I1`) | `PLANNED` |
+| RFC ID | Title | Scope | English (Canonical) | Chinese (Companion) | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `RFC-0001` | AI-Native Cognitive Paradigm & Core Language Characteristics | Layer 1 (`C2`, `C5`) | [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md) | [`RFC-0001 (ZH)`](../zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
+| `RFC-0002` | Core Formal Grammar, Type System & Canonical IR | Layer 1 (`C1`, `C3`, `C4`) | — | — | `NEXT` |
+| `RFC-0003` | Hybrid AOT Compiler, Multi-Carrier Assembly & Overlay Precedence | Layer 2 (`T1`, `T2`) | — | — | `PLANNED` |
+| `RFC-0004` | Explicit Memory Container Contracts & Runtime Trace/Provenance | Layer 2 & 3 (`E1`, `T4`) | — | — | `PLANNED` |
+| `RFC-0005` | Multi-Modal Interface Toolchain & Engineering Handoff Protocol | Layer 4 (`I1`) | — | — | `PLANNED` |
 
 ## RFC Lifecycle States
 

@@ -24,11 +24,12 @@ ANL 在架构上清晰隔离以下四类能力：
 [x] 1. 讨论  -->  [x] 2. 评审  -->  [x] 3. 决议（需求基线 v1.0 已冻结）
                                                 |
                                                 v
-[ ] 4. 设计（下一步：RFC-0001） -->  [ ] 5. 执行  -->  [ ] 6. 实现
+[>] 4. 设计（RFC-0001 已通过 | 下一步：RFC-0002） -->  [ ] 5. 执行  -->  [ ] 6. 实现
 ```
 
 - **已冻结基线**：[需求基线决议 v1.0](./docs/zh/01-requirements-baseline-v1.0.md)（英文权威版：[`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md)）
-- **下一设计里程碑**：`RFC-0001` —— AI 原生思维范式与语言本体核心特性
+- **已通过设计 RFC**：[`RFC-0001` — AI 原生思维范式与语言本体核心特性](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)（英文权威版：[`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)）
+- **下一设计里程碑**：`RFC-0002` —— 核心形式文法、类型系统与规范 IR
 
 ---
 
@@ -60,7 +61,8 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
 | 需求基线决议 v1.0 | [`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md) | [`docs/zh/01-requirements-baseline-v1.0.md`](./docs/zh/01-requirements-baseline-v1.0.md) | `RESOLVED / BASELINE` |
 | 权威双语精确术语表 | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
 | 概念架构与分阶段路线图 | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
-| 设计 RFC 索引 | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `UPCOMING` |
+| `RFC-0001`：AI 原生思维范式与语言特性 | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
+| 设计 RFC 索引 | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
 
