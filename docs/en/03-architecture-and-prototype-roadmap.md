@@ -10,7 +10,7 @@
 
 ## 1. End-to-End Pipeline Architecture
 
-ANL enforces strict separation between multi-modal intent entry, formal language representation, hybrid compilation, and production runtime governance:
+YAANL enforces strict separation between multi-modal intent entry, formal language representation, hybrid compilation, and production runtime governance:
 
 ```text
 +-----------------------+
@@ -20,15 +20,15 @@ ANL enforces strict separation between multi-modal intent entry, formal language
             v
 +-------------------------------------------------------------------------+
 |  LAYER 4: External Interface Toolchain (RFC-0005 — Independent)         |
-|   [4A: Cognitive Alignment & Human Debug Feedback (anl.debug_feedback)] |
+|   [4A: Cognitive Alignment & Human Debug Feedback (yaanl.debug_feedback)]|
 |   [4B: Protocol/MCP/Binary Bridges + Record/Replay Stubs + Control MCP] |
 +-------------------------------------------------------------------------+
             |
-            |  === Engineering Handoff Gate (anl.handoff/v1) ===
-            |  (100% Syntactically & Statically Valid ANL; Zero Holes)
+            |  === Engineering Handoff Gate (yaanl.handoff/v1) ===
+            |  (100% Syntactically & Statically Valid YAANL; Zero Holes)
             v
 +-------------------------------------------------------------------------+
-|  LAYER 1: ANL Language Core (RFC-0001, RFC-0002 v1.2)                   |
+|  LAYER 1: YAANL Language Core (RFC-0001, RFC-0002 v1.2)                 |
 |   [Immutable Spec] + [@ai-hint] + [Mutable Atomic SSA Impl] + [@doc]    |
 |   - Formalizable Deterministic Kernel & Refinement Types                |
 |   - Explicit Stochastic Primitive (infer.seeded / infer.sample)         |
@@ -42,16 +42,16 @@ ANL enforces strict separation between multi-modal intent entry, formal language
 |   [Static Verifier & Purity Classifier (Tier A / B / C)]                |
 |   [Deterministic Lowering --> Rust / LLVM Native / WASM32]              |
 |   [Orthogonal Carrier ABI (Hit / Miss / Reject) + Overlay Precedence]   |
-|   [Dual-Axis Bundle (.anlb) + Core Determinism Grades (D0 / D1 / D2)]   |
+|   [Dual-Axis Bundle (.yaanlb) + Core Determinism Grades (D0 / D1 / D2)] |
 |   [Neutral Recompile / Rewrite Tooling + Primitive Event Bus]           |
 +-------------------------------------------------------------------------+
             |
             v
 +-------------------------------------------------------------------------+
-|  LAYER 3: Stdlib, Business Suites & .anlp Ecosystem (RFC-0004, 0006)    |
+|  LAYER 3: Stdlib, Business Suites & .yaanlp Ecosystem (RFC-0004, 0006)  |
 |   [Open 4-Axis Memory Containers (Exact/Trace/Working/Semantic/Latent)] |
 |   [Composable Carrier Topologies (OverlayChain/VerifyCascade/Consensus)]|
-|   [Pluggable Observability (jlog-anl) + Saga + Sandbox + anl.lock]      |
+|   [Pluggable Observability (jlog-yaanl) + Saga + Sandbox + yaanl.lock]  |
 +-------------------------------------------------------------------------+
 ```
 
@@ -71,7 +71,7 @@ Deterministic Overlay Precedence (Highest -> Lowest)
 
 - **`dev` Mode**: Fast feedback loop bypassing heavy weight distillation; validates contracts, deterministic paths, and assertions immediately.
 - **`hotfix` Mode**: Reuses frozen Major Release L3 weights; incrementally rebuilds L1 hardcoded or L2 KG overlay patches in seconds.
-- **`release` Mode**: Full cost-optimal assembly including major-version distillation/sub-matrix training, fidelity gating, and Dual-Axis Bundle certification (`anl.bundle/v1`).
+- **`release` Mode**: Full cost-optimal assembly including major-version distillation/sub-matrix training, fidelity gating, and Dual-Axis Bundle certification (`yaanl.bundle/v1`).
 
 ---
 
@@ -82,23 +82,23 @@ While all six Design RFCs (`RFC-0001`–`RFC-0006`) define the complete target a
 ### Phase 1 — Core Formal Loop & Minimal End-to-End Prototype (MVP)
 - **Specs Covered**: `RFC-0001`, `RFC-0002 (v1.2)`, core subsets of `RFC-0003` & `RFC-0004`.
 - **Engineering Scope**:
-  - `prototype/core/` (Python): LL(1) parser, bijective `.anl ↔ anl.ir/v1` round-tripper, metadata-excluding `logical_hash`, static SSA/Type/Domain/Purity checker, `anl.diag/v1` structured emitter, and SMT contract hook (Z3).
-  - `prototype/compiler/` (Python → Rust): Tier A deterministic lowering from `anl.ir/v1` to standalone Rust → native binary / WASM32 (zero AI runtime), plus `anl.bundle/v1` Dual-Axis Manifest generation and mock `Hit/Miss/Reject` carrier ABI.
-  - `prototype/stdlib/`: Foundational memory containers (`ExactStore`, `WorkingBuffer` with $L_{\text{eff}}$ overflow checks, `TraceLog`), `atomic(...)` staged rollback runtime, `anl.trace/v1` trace recorder, and Primitive Event Bus.
+  - `prototype/core/` (Python): LL(1) parser, bijective `.yaanl ↔ yaanl.ir/v1` round-tripper, metadata-excluding `logical_hash`, static SSA/Type/Domain/Purity checker, `yaanl.diag/v1` structured emitter, and SMT contract hook (Z3).
+  - `prototype/compiler/` (Python → Rust): Tier A deterministic lowering from `yaanl.ir/v1` to standalone Rust → native binary / WASM32 (zero AI runtime), plus `yaanl.bundle/v1` Dual-Axis Manifest generation and mock `Hit/Miss/Reject` carrier ABI.
+  - `prototype/stdlib/`: Foundational memory containers (`ExactStore`, `WorkingBuffer` with $L_{\text{eff}}$ overflow checks, `TraceLog`), `atomic(...)` staged rollback runtime, `yaanl.trace/v1` trace recorder, and Primitive Event Bus.
 
-### Phase 2 — Multi-Carrier Assembly, `.anlp` Packages, Engineering Suites & Interface MVP
+### Phase 2 — Multi-Carrier Assembly, `.yaanlp` Packages, Engineering Suites & Interface MVP
 - **Specs Covered**: Full `RFC-0003`, `RFC-0004`, `RFC-0005`, core `RFC-0006`.
 - **Engineering Scope**:
   - Pluggable L1/L2/L3 carrier builds (`dev` / `hotfix` / `release`), `OverlayChain` & `VerifyCascade` Layer 3 combinators, `SemanticMemory` / `GraphMemory` with measurable bounds.
-  - `.anlp` package builder, `Spec-Only` stubs, `anl.lock` dual-axis resolver, WASM/WIT plugin bridge, and sample `jlog-anl` observability package subscribed to the Event Bus.
-  - `prototype/interface/`: `anl.handoff/v1` validator, MCP/REST `ToolRef` bridges with mandatory Record-and-Replay I/O stubs, and MCP Toolchain Control Plane with `ESCALATE_TO_ALIGNMENT`.
+  - `.yaanlp` package builder, `Spec-Only` stubs, `yaanl.lock` dual-axis resolver, WASM/WIT plugin bridge, and sample `jlog-yaanl` observability package subscribed to the Event Bus.
+  - `prototype/interface/`: `yaanl.handoff/v1` validator, MCP/REST `ToolRef` bridges with mandatory Record-and-Replay I/O stubs, and MCP Toolchain Control Plane with `ESCALATE_TO_ALIGNMENT`.
 
 ### Phase 3 — Composite Distillation, Structured Concurrency & Cross-Generation Rewriting
 - **Specs Covered**: Advanced `RFC-0003`, `RFC-0004`, `RFC-0005`, `RFC-0006`.
 - **Engineering Scope**:
   - Full major-version distillation + minor-version KG/hardcoded hotfix pipeline with `on_demand_swap` VRAM lazy mounting.
   - Structured deterministic `par ... join` concurrency with `logical_seq` replay and `LatentMemory` persistent KV-Cache / fast-weight integration under `D0` determinism.
-  - End-to-end human multi-modal debug feedback workflow (`anl.debug_feedback/v1` Path A & Path B) and automated `anl rewrite` verified against locked `spec_hash` and regression equivalence suites.
+  - End-to-end human multi-modal debug feedback workflow (`yaanl.debug_feedback/v1` Path A & Path B) and automated `yaanl rewrite` verified against locked `spec_hash` and regression equivalence suites.
 
 ---
 
@@ -122,4 +122,4 @@ prototype/
 With **Stage 4 (Design)** formally complete across all six accepted RFCs (`RFC-0001`–`RFC-0006`), the project is ready to enter **Stage 5 (Execution Planning)** and **Stage 6 (Phase 1 Vertical Slice Implementation)**:
 
 1. Produce a concrete **Phase 1 Execution Plan** breaking down `prototype/core/` and `prototype/compiler/` milestones and acceptance tests anchored on **Scenario 1 (Tier A pure lowering)** and **Scenario 2 (Hybrid risk unit)** in [`04-scenarios-and-application-guide.md`](./04-scenarios-and-application-guide.md).
-2. Implement and verify the `prototype/core/` Python parser + bijective `anl.ir/v1` + static checker + `anl.diag/v1` first to empirically stress-test `RFC-0002 v1.2` before building downstream layers.
+2. Implement and verify the `prototype/core/` Python parser + bijective `yaanl.ir/v1` + static checker + `yaanl.diag/v1` first to empirically stress-test `RFC-0002 v1.2` before building downstream layers.

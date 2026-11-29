@@ -24,7 +24,7 @@ Instead, Layer 2 provides **minimal, orthogonal, formally verifiable compilation
 ## 2. End-to-End Hybrid AOT Compilation Pipeline
 
 ```text
-anl.ir/v1 (Canonical IR + Spec + @ai-hint)
+yaanl.ir/v1 (Canonical IR + Spec + @ai-hint)
    │
    ├── [Pass 1: Static Verification & Purity Splitting]
    │     - Executes RFC-0002 checks (SSA, types, refinements, domain lattice, SMT Spec)
@@ -44,7 +44,7 @@ anl.ir/v1 (Canonical IR + Spec + @ai-hint)
    │     - Evaluates assembled artifact against locked Spec contracts and verification benchmarks
    │     - Emits machine-readable Verification Certificate
    │
-   └── [Pass 5: Dual-Axis Packaging (.anlb Artifact Bundle)]
+   └── [Pass 5: Dual-Axis Packaging (.yaanlb Artifact Bundle)]
          - Locks Program Axis (unit_id, spec_hash, logical_hash)
          - Locks Target & Carrier Axis (Target Environment Fingerprint + carrier hashes)
 ```
@@ -53,15 +53,15 @@ anl.ir/v1 (Canonical IR + Spec + @ai-hint)
 
 ## 3. Deterministic Lowering Strategy: Reusing Mature Compiled Toolchains (`T1`)
 
-Rather than building a low-level optimizer, register allocator, and multi-architecture code generator from scratch, ANL's deterministic lowering backend targets **existing battle-tested compiled language ecosystems**:
+Rather than building a low-level optimizer, register allocator, and multi-architecture code generator from scratch, YAANL's deterministic lowering backend targets **existing battle-tested compiled language ecosystems**:
 
-- **Primary Native Lowering Path**: `anl.ir/v1` (Deterministic SSA) → **Rust** (or directly **LLVM IR**) → **Native Machine Code (x86_64 / ARM64)** & **WASM32**.
+- **Primary Native Lowering Path**: `yaanl.ir/v1` (Deterministic SSA) → **Rust** (or directly **LLVM IR**) → **Native Machine Code (x86_64 / ARM64)** & **WASM32**.
 - **Structural Alignment Advantages**:
-  - ANL immutable SSA bindings (`n1: T = ...`) map 1-to-1 to immutable Rust `let` bindings.
-  - ANL closed `record`, tagged `sum`, `Option<T>`, and exhaustive `match` map 1-to-1 to Rust `struct`, `enum`, `Option<T>`, and compiler-checked exhaustive `match`.
-  - ANL deterministic cleanup (`finally`) maps cleanly to scoped RAII (`Drop`) guards.
+  - YAANL immutable SSA bindings (`n1: T = ...`) map 1-to-1 to immutable Rust `let` bindings.
+  - YAANL closed `record`, tagged `sum`, `Option<T>`, and exhaustive `match` map 1-to-1 to Rust `struct`, `enum`, `Option<T>`, and compiler-checked exhaustive `match`.
+  - YAANL deterministic cleanup (`finally`) maps cleanly to scoped RAII (`Drop`) guards.
   - Inherits decades of LLVM optimization, low-energy native execution, memory safety, cross-compilation, and native FFI without reinventing compiler infrastructure.
-- **Tier A Degeneration Guarantee**: Any ANL program or module statically classified as `tier A` (`domain pure`, zero `carrier` dependencies) compiles through this path into a standalone traditional machine-code or WASM binary with **zero AI runtime dependencies**.
+- **Tier A Degeneration Guarantee**: Any YAANL program or module statically classified as `tier A` (`domain pure`, zero `carrier` dependencies) compiles through this path into a standalone traditional machine-code or WASM binary with **zero AI runtime dependencies**.
 
 ---
 
@@ -92,7 +92,7 @@ L1 Explicit Hardcoded Logic  >  L2 External KG / Rule Overlay  >  L3 Sub-Matrix 
 Any `Hit` or `Reject` from a higher-priority layer deterministically short-circuits lower layers, preventing stale implicit weights from overriding explicit hotfixes.
 
 ### 4.3 Composable Business Topologies (Layer 3 Libraries & AI Programmer Choice)
-Because real-world AI workloads vary widely, multi-carrier topologies are **composed by AI programmers using ANL primitives and Layer 3 libraries**—NOT hardcoded as a closed list in the compiler:
+Because real-world AI workloads vary widely, multi-carrier topologies are **composed by AI programmers using YAANL primitives and Layer 3 libraries**—NOT hardcoded as a closed list in the compiler:
 - **Overlay Chain (`OverlayChain`)**: L1 → L2 → L3 → L4 short-circuiting via `Hit`/`Miss`/`Reject`.
 - **Verify Cascade (`VerifyCascade`)**: Fast L3 distilled sub-model primary execution + conditional L4 base-model or symbolic verifier cross-check on low confidence or audit sampling.
 - **Parallel Consensus (`ConsensusVote`)**: Multi-carrier execution with deterministic aggregation/quorum assertions.
@@ -103,10 +103,10 @@ Because real-world AI workloads vary widely, multi-carrier topologies are **comp
 
 ## 5. Dual-Axis Bundle, Hardware Determinism Primitives & Pluggable Business Grading (`T2`, `A9`)
 
-### 5.1 Dual-Axis Bundle Manifest (`anl.bundle/v1`)
+### 5.1 Dual-Axis Bundle Manifest (`yaanl.bundle/v1`)
 ```json
 {
-  "bundle_version": "anl.bundle/v1",
+  "bundle_version": "yaanl.bundle/v1",
   "build_mode": "dev | hotfix | release",
   "program_axis": {
     "unit_id": "risk.assess_order@1.0.0",
@@ -138,14 +138,14 @@ Because real-world AI workloads vary widely, multi-carrier topologies are **comp
 ```
 
 ### 5.2 Core Runtime Determinism Primitives vs. Business Tooling Levels
-ANL strictly separates **raw runtime capability grades** (Layer 2) from **business observability/logging grades** (Layer 3):
+YAANL strictly separates **raw runtime capability grades** (Layer 2) from **business observability/logging grades** (Layer 3):
 
 1. **Core Runtime Determinism Grades (Layer 2 Primitives — selected per unit/deployment by the AI Programmer)**:
    - **`D0` (Bit-Exact Tensor Replay)**: Deterministic reduction kernels + batch-invariant scheduling + fixed seed; guarantees bit-identical floating-point matrix and KV-Cache replay (required when enabling `A9` exact tensor-path debugging).
    - **`D1` (Output-Consistent)**: Same seed and greedy decoding guarantee identical structured/token outputs while allowing higher-throughput hardware kernels.
    - **`D2` (Bounded Stochastic)**: Used explicitly for `infer.sample(...)` exploratory/sampling steps.
 2. **Business Observability, Logging & Audit Grades (Layer 3 Pluggable Tooling — analogous to `jlog` / `slf4j`)**:
-   - Built atop ANL's `seam`, `StateFrame`, and trace-event meta-primitives (`A9`, `T4`).
+   - Built atop YAANL's `seam`, `StateFrame`, and trace-event meta-primitives (`A9`, `T4`).
    - AI programmers plug in and configure business-level logging verbosity, sampling audit rates, optional semantic projection tools, and compliance alerts independently of the compiler core.
 
 ---
@@ -159,11 +159,11 @@ ANL strictly separates **raw runtime capability grades** (Layer 2) from **busine
 
 ### 6.2 Neutral Recompilation & Semantics-Preserving Rewriting Tooling
 When open-weight models or LLM inference frameworks upgrade, Layer 2 exposes two **neutral CLI/API toolchain operations**:
-1. **`anl recompile`**: Keeps `Spec` and `Impl` unchanged; re-lowers and re-assembles carriers for the new Target Environment Fingerprint.
-2. **`anl rewrite`**: Locks `spec_hash` (`C4`) and synthesizes a new candidate `Impl'` targeting the new model capability profile (`A10`), strictly verifying:
+1. **`yaanl recompile`**: Keeps `Spec` and `Impl` unchanged; re-lowers and re-assembles carriers for the new Target Environment Fingerprint.
+2. **`yaanl rewrite`**: Locks `spec_hash` (`C4`) and synthesizes a new candidate `Impl'` targeting the new model capability profile (`A10`), strictly verifying:
    - `spec_hash` bit-identity = `100%`;
    - `RFC-0002` static type, domain, purity, and SMT checks = `100%` pass;
    - Behavioral regression equivalence suite $\ge \tau_{\text{equiv}}$.
 
 ### 6.3 Externalized Engineering Governance (Internal Control)
-`anl recompile` and `anl rewrite` emit self-contained candidate bundles, structural diffs, verification certificates, and regression reports. **Release control, approval policies, canary promotion, and rollback workflows are NOT hardcoded in the compiler**; they are orchestrated by external engineering governance toolchains operated by the **AI Programmer or AI Project Manager**.
+`yaanl recompile` and `yaanl rewrite` emit self-contained candidate bundles, structural diffs, verification certificates, and regression reports. **Release control, approval policies, canary promotion, and rollback workflows are NOT hardcoded in the compiler**; they are orchestrated by external engineering governance toolchains operated by the **AI Programmer or AI Project Manager**.

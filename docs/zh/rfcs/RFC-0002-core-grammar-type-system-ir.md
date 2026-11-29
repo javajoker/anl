@@ -12,10 +12,10 @@
 
 ## 1. 双视图同构与逻辑身份锚定（`A7`、`T2`）
 
-ANL 为每一个语义单元定义两种严格同构的表示形态：
+YAANL 为每一个语义单元定义两种严格同构的表示形态：
 
-1. **规范中间表示（Canonical IR，`anl.ir/v1`）** —— **唯一权威源码真源**，是以节点 ID 寻址的强类型结构化图，可确定性序列化为规范 JSON（键序固定、UTF-8、数值标准化）或二进制线格式。
-2. **规整线性表面投影（Regular Linear Surface，`.anl`）** —— 由无歧义 LL(1)/CFG 文法定义的**一对一无损可逆文本视图**，专用于 LLM 读写及 CFG 约束解码。
+1. **规范中间表示（Canonical IR，`yaanl.ir/v1`）** —— **唯一权威源码真源**，是以节点 ID 寻址的强类型结构化图，可确定性序列化为规范 JSON（键序固定、UTF-8、数值标准化）或二进制线格式。
+2. **规整线性表面投影（Regular Linear Surface，`.yaanl`）** —— 由无歧义 LL(1)/CFG 文法定义的**一对一无损可逆文本视图**，专用于 LLM 读写及 CFG 约束解码。
 
 ### 双射与逻辑哈希不变量
 - 严格满足无损往返同构：`parse(print(ir)) == ir`。
@@ -272,12 +272,12 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 ---
 
-## 5. Canonical IR Schema（`anl.ir/v1`）与结构化反馈协议（`A7`、`A8`）
+## 5. Canonical IR Schema（`yaanl.ir/v1`）与结构化反馈协议（`A7`、`A8`）
 
 ### 5.1 Canonical IR 单元 JSON 结构
 ```json
 {
-  "ir_version": "anl.ir/v1",
+  "ir_version": "yaanl.ir/v1",
   "unit_id": "risk.assess_order@1.0.0",
   "logical_hash": "sha256:<canonical-hash-excluding-metadata>",
   "domain": "stochastic",
@@ -315,7 +315,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 ```json
 {
-  "schema": "anl.diag/v1",
+  "schema": "yaanl.diag/v1",
   "status": "FAILED",
   "phase": "type_check | domain_check | smt_verify | parse",
   "unit_id": "risk.assess_order@1.0.0",
@@ -337,9 +337,9 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 为在推进 `RFC-0003`（混合 AOT 编译器）之前实测检验 `RFC-0002` 文法与 IR 的完备性，将在 `prototype/core/` 中采用 **Python** 构建首个实验原型（状态：`PROTOTYPE`，**随时允许完全推翻重写**）：
 1. **词法与 LL(1) 递归下降解析器**：严格实现第 2 节无歧义 EBNF；
-2. **双射 Canonical IR 转换器**：验证 `.anl ↔ Canonical IR JSON` 无损互转及剥离 `@ai-hint`/`@doc` 的确定性 `logical_hash`；
+2. **双射 Canonical IR 转换器**：验证 `.yaanl ↔ Canonical IR JSON` 无损互转及剥离 `@ai-hint`/`@doc` 的确定性 `logical_hash`；
 3. **静态检查器**：SSA 单赋值支配检查、强静态类型检查、计算域偏序与 Tier A/B/C 纯度校验；
-4. **结构化诊断输出（`anl.diag/v1`）** 与可插拔 SMT 契约校验接口。
+4. **结构化诊断输出（`yaanl.diag/v1`）** 与可插拔 SMT 契约校验接口。
 
 ---
 
@@ -347,6 +347,6 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 
 | 版本 | 日期 | 摘要 |
 | :--- | :--- | :--- |
-| `1.0` | `2026-11-29` | 初始冻结核心形式文法、类型系统、双注释（`@ai-hint`/`@doc`）及规范 IR（`anl.ir/v1`）。 |
+| `1.0` | `2026-11-29` | 初始冻结核心形式文法、类型系统、双注释（`@ai-hint`/`@doc`）及规范 IR（`yaanl.ir/v1`）。 |
 | `1.1` | `2026-11-29` | 依据 `RFC-0004`：将封闭 `MemKind` 枚举放开为开放 `MemTrait` 标识，并增补 `atomic(...) [on_abort (...)]` 原语。 |
-| `1.2` | `2026-11-29` | 依据 `RFC-0006` 与全库审计：补充 `pkg` 包导入、`par ... join` 结构化并发原语、`anl.ir/v1` 中 `deps.packages` 字段、明确 `NODE_ID`/`CONTRACT_ID` 词法优先级，并在 `PathExpr` 中支持 `NODE_ID`。 |
+| `1.2` | `2026-11-29` | 依据 `RFC-0006` 与全库审计：补充 `pkg` 包导入、`par ... join` 结构化并发原语、`yaanl.ir/v1` 中 `deps.packages` 字段、明确 `NODE_ID`/`CONTRACT_ID` 词法优先级，并在 `PathExpr` 中支持 `NODE_ID`。 |

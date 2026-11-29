@@ -15,7 +15,7 @@
 
 Hardcoding a closed enum of memory types into the core language grammar would break whenever new AI memory paradigms emerge (e.g., persistent KV-Cache banks, test-time-training fast weights, temporal decaying episodic stores, or CRDT multi-agent blackboards).
 
-Instead, Layer 1 (`RFC-0002 v1.1+`) defines an **open `MemHandle<Trait, T>` contract** governed by **four orthogonal mathematical capability axes**. Every standard or third-party (`.anlp`) memory container MUST declare its machine-readable **Memory Capability Profile**:
+Instead, Layer 1 (`RFC-0002 v1.1+`) defines an **open `MemHandle<Trait, T>` contract** governed by **four orthogonal mathematical capability axes**. Every standard or third-party (`.yaanlp`) memory container MUST declare its machine-readable **Memory Capability Profile**:
 
 | Capability Axis | Allowed Descriptor Values | Static / Runtime Guarantee |
 | :--- | :--- | :--- |
@@ -24,7 +24,7 @@ Instead, Layer 1 (`RFC-0002 v1.1+`) defines an **open `MemHandle<Trait, T>` cont
 | **3. Mutability / History Axis** | `AppendOnly` \| `VersionedMVCC` \| `BoundedEvicting(cap)` \| `TemporalDecaying(policy)` | Declares mutation lifecycle, capacity eviction behavior, or temporal decay semantics |
 | **4. Atomicity & Ordering Axis** | `AtomicRollback` \| `Compensable` \| `CRDTConvergent` | Governs whether the container supports native staged commit/rollback inside `atomic(...)` blocks or requires explicit compensation / CRDT convergence |
 
-> **Extensibility Guarantee**: Any future AI memory architecture can be packaged as a `.anlp` library (`RFC-0006`) by declaring its four-axis Capability Profile—requiring **zero breaking changes to the ANL Language Core grammar** while retaining full static checking of fidelity mixing, capacity bounds, and atomicity.
+> **Extensibility Guarantee**: Any future AI memory architecture can be packaged as a `.yaanlp` library (`RFC-0006`) by declaring its four-axis Capability Profile—requiring **zero breaking changes to the YAANL Language Core grammar** while retaining full static checking of fidelity mixing, capacity bounds, and atomicity.
 
 ---
 
@@ -47,7 +47,7 @@ Layer 3 Standard Library ships **4 foundational implementations + 1 reserved neu
 When an AI programmer mixes multiple containers inside a single business step (e.g., updating `ExactStore`, appending to `TraceLog`, updating `WorkingBuffer`, and writing to `SemanticMemory`), a mid-step exception (`BoundExceeded`, `HallucinationDrift`, `CarrierFailure`) would otherwise cause **Torn State** and break deterministic replay.
 
 ### 3.1 Language Meta-Primitive Semantics (`RFC-0002 v1.1+`)
-```anl
+```yaanl
 n_res: OutType = atomic(m_exact, m_buf, m_trace) {
   ... // Mixed container operations executed under a single logical transaction
   return val;
@@ -69,12 +69,12 @@ n_res: OutType = atomic(m_exact, m_buf, m_trace) {
 
 ## 4. Native Execution Path Recording, Exact Replay & Branching Intervention (`A9`, `T4`)
 
-### 4.1 Execution Trace Schema (`anl.trace/v1`)
+### 4.1 Execution Trace Schema (`yaanl.trace/v1`)
 Designed natively for **AI-Native programmers and automated debugging toolchains**—with **zero requirement for human readability on the hot path**:
 
 ```json
 {
-  "trace_version": "anl.trace/v1",
+  "trace_version": "yaanl.trace/v1",
   "trace_id": "tr_01J...",
   "parent_branch": null,
   "branch_point_seq": null,
@@ -97,7 +97,7 @@ Designed natively for **AI-Native programmers and automated debugging toolchains
 ```
 
 ### 4.2 Exact Path Replay, Forking Intervention & Pluggable Projection
-- **Exact Replay (`anl replay --trace <id> --stop-at <seam_id>`)**:
+- **Exact Replay (`yaanl replay --trace <id> --stop-at <seam_id>`)**:
   - Under `D0` determinism, strictly replays floating-point matrix and KV-Cache execution paths frame-by-frame along recorded `logical_seq` ordering (including deterministically serialized concurrent events).
 - **Immutable Fork-on-Intervention**:
   - Pass-through auditing at a `seam` reuses existing `kv_cache_ref` with zero recomputation.
@@ -109,7 +109,7 @@ Designed natively for **AI-Native programmers and automated debugging toolchains
 
 ## 5. End-to-End Provenance & Four-Way Fault Attribution (`T4`)
 
-Every emitted value and committed state change carries provenance metadata (`anl.prov/v1`) forming a traceable lineage DAG capable of attributing any runtime anomaly to exactly one of four root-cause domains:
+Every emitted value and committed state change carries provenance metadata (`yaanl.prov/v1`) forming a traceable lineage DAG capable of attributing any runtime anomaly to exactly one of four root-cause domains:
 
 | Attribution Domain | Root-Cause Anchor |
 | :--- | :--- |
@@ -124,5 +124,5 @@ Every emitted value and committed state change carries provenance metadata (`anl
 
 To keep Layer 2 minimal while enabling rich business observability ecosystems (`RFC-0003` Section 5.2):
 - Layer 2 Runtime emits a strictly ordered, zero-business-logic **Primitive Event Stream** (`unit_enter`, `unit_exit`, `seam_hit`, `infer_done`, `atomic_commit`, `atomic_abort`, `exception_raised`, `mem_op`).
-- Business observability suites—such as a `jlog-anl` leveled logger, compliance archiver, latency/energy profiler, or human-audit notifier—are developed as standard **`.anlp` business packages** (`RFC-0006`) subscribing to this event bus.
+- Business observability suites—such as a `jlog-yaanl` leveled logger, compliance archiver, latency/energy profiler, or human-audit notifier—are developed as standard **`.yaanlp` business packages** (`RFC-0006`) subscribing to this event bus.
 - AI programmers attach, configure severity/sampling levels, and hot-swap these packages without modifying Language Core code.

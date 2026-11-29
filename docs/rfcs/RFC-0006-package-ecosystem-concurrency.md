@@ -1,4 +1,4 @@
-# RFC-0006: Business Package Ecosystem (`.anlp`), Dual-Axis Registry & Structured Deterministic Concurrency
+# RFC-0006: Business Package Ecosystem (`.yaanlp`), Dual-Axis Registry & Structured Deterministic Concurrency
 
 - **RFC ID**: `RFC-0006`
 - **Status**: `ACCEPTED`
@@ -11,36 +11,36 @@
 
 ---
 
-## 1. Tri-Modal Business Package Specification (`.anlp`)
+## 1. Tri-Modal Business Package Specification (`.yaanlp`)
 
-ANL business suites, third-party observability plugins (e.g., `jlog-anl`), Saga frameworks, custom memory containers (`RFC-0004`), and domain knowledge/adapter packs are distributed as **Tri-Modal `.anlp` Package Archives** (`anl.pkg/v1`):
+YAANL business suites, third-party observability plugins (e.g., `jlog-yaanl`), Saga frameworks, custom memory containers (`RFC-0004`), and domain knowledge/adapter packs are distributed as **Tri-Modal `.yaanlp` Package Archives** (`yaanl.pkg/v1`):
 
 ```text
-jlog-anl@1.2.0.anlp
-├── anl.pkg.json      # Signed manifest: pkg_id, semver, unforgeable domain/tier export signatures,
+jlog-yaanl@1.2.0.yaanlp
+├── yaanl.pkg.json      # Signed manifest: pkg_id, semver, unforgeable domain/tier export signatures,
 │                     # model-matrix compatibility table, VRAM carrier load policies, event-bus hooks
 ├── stubs/            # Compact Spec-Only Interface Stubs (+ @ai-hint) for AI programmer context protection
-├── ir/               # Canonical IR units (anl.ir/v1) for cross-package verification, inlining & T3 rewriting
+├── ir/               # Canonical IR units (yaanl.ir/v1) for cross-package verification, inlining & T3 rewriting
 ├── native/           # Optional prebuilt native plugins (Default ABI: WASM Component Model / WIT; Opt-in: Rust/C FFI)
 └── carriers/         # Optional prebuilt L2 KG snapshots or L3 LoRA/sub-matrix variants keyed by base_model_weight_hash
 ```
 
 ### Key Integrity & AI-Native Guarantees
-1. **Unforgeable Domain & Purity Signatures**: Every exported unit/tool in `anl.pkg.json` carries a compiler-verified signature `(domain, tier, spec_hash)`. A `pure` Tier A unit importing an `effect` or `stochastic` package symbol fails static verification immediately (`E_DOMAIN_VIOLATION`), preventing hidden cost or hallucination leakage.
+1. **Unforgeable Domain & Purity Signatures**: Every exported unit/tool in `yaanl.pkg.json` carries a compiler-verified signature `(domain, tier, spec_hash)`. A `pure` Tier A unit importing an `effect` or `stochastic` package symbol fails static verification immediately (`E_DOMAIN_VIOLATION`), preventing hidden cost or hallucination leakage.
 2. **Zero Context-Window Explosion**: When an AI-Native programmer writes code consuming external packages, tooling injects ONLY the minimal `stubs/` (`Spec` signatures + `@ai-hint`)—never loading full third-party `Impl` bodies into the model context window.
 3. **Cross-Package Compilation Fusion**:
    - Package `ir/` units participate in whole-program SSA lowering (Rust/LLVM/WASM), cross-package dead-code elimination, and inlining (`RFC-0003`);
    - Package `native/` plugins bind via **WASM Component Model (WIT)** by default (portable, sandboxed), with explicit opt-in to Rust/C FFI for maximum low-level throughput;
-   - Package `carriers/` bind directly into the project's `anl.bundle/v1` Dual-Axis Manifest;
-   - Cross-cutting packages (such as `jlog-anl`) subscribe cleanly to Layer 2's Primitive Event Bus (`RFC-0004` Section 6) without invasive business-code coupling.
+   - Package `carriers/` bind directly into the project's `yaanl.bundle/v1` Dual-Axis Manifest;
+   - Cross-cutting packages (such as `jlog-yaanl`) subscribe cleanly to Layer 2's Primitive Event Bus (`RFC-0004` Section 6) without invasive business-code coupling.
 
 ---
 
-## 2. Dual-Axis Dependency Resolution & `anl.lock`
+## 2. Dual-Axis Dependency Resolution & `yaanl.lock`
 
-Project dependency resolution is locked in **`anl.lock` (`anl.lock/v1`)** across **two independent axes**:
+Project dependency resolution is locked in **`yaanl.lock` (`yaanl.lock/v1`)** across **two independent axes**:
 
-1. **Logical Program Axis**: Locks every direct and transitive package's `(pkg_id, semver, spec_hash, logical_hash)`. Because ANL unit identifiers embed exact versions (`"pkg/foo@1.2.0"`), **multiple versions of the same package coexist cleanly within one process**, eliminating diamond dependency conflicts.
+1. **Logical Program Axis**: Locks every direct and transitive package's `(pkg_id, semver, spec_hash, logical_hash)`. Because YAANL unit identifiers embed exact versions (`"pkg/foo@1.2.0"`), **multiple versions of the same package coexist cleanly within one process**, eliminating diamond dependency conflicts.
 2. **Target & Carrier Axis**: Locks both the resolved native ABI target (`wasm32` / `x86_64-native` / `aarch64-native`) and the exact carrier variant matching the project's `base_model_weight_hash`.
 
 ### Model-Matrix Mismatch Resolution Policy (Zero Silent Corruption)
@@ -50,7 +50,7 @@ If a package ships a prebuilt L3 LoRA/sub-matrix trained for `BaseModel A`, whil
 | :--- | :--- | :--- |
 | **`FAIL_BUILD`** | Halt compilation with structured compatibility diagnostic (`E_MODEL_MATRIX_MISMATCH`) | **Default (Safe)** |
 | **`MATCH_EXACT`** | Fetch matching prebuilt variant for `BaseModel B` from registry if available | Auto-checked first |
-| **`REBUILD_FROM_IR`** | If `.anlp` includes `ir/` + `Spec` + calibration set, invoke `T3` local recompilation/adaptation for `BaseModel B` | Explicit opt-in |
+| **`REBUILD_FROM_IR`** | If `.yaanlp` includes `ir/` + `Spec` + calibration set, invoke `T3` local recompilation/adaptation for `BaseModel B` | Explicit opt-in |
 | **`FALLBACK_EXPLICIT`** | Explicitly downgrade package carrier to L2 KG or L4 Base Model, emitting compile warning and provenance record | Explicit opt-in |
 
 ---
@@ -59,7 +59,7 @@ If a package ships a prebuilt L3 LoRA/sub-matrix trained for `BaseModel A`, whil
 
 While ordinary code lazy initialization is delegated to the lowered Rust/WASM host runtime (`OnceLock`, dynamic WASM instantiation), AI-Native packages may carry multi-hundred-MB LoRA sub-matrices, distilled sub-models, or large KG indexes.
 
-`anl.pkg.json` and deployment configs declare explicit **Carrier Load Policies**:
+`yaanl.pkg.json` and deployment configs declare explicit **Carrier Load Policies**:
 - **`eager`**: Pre-mounted into VRAM/RAM at process startup (latency-critical hot paths).
 - **`lazy`**: Mounted on first invocation of the `CarrierRef` and pinned in memory.
 - **`on_demand_swap(vram_budget_mb, eviction: LRU | Priority)`**: Dynamically hot-swaps LoRA adapters / sub-models under a strict VRAM budget ceiling.
@@ -71,10 +71,10 @@ While ordinary code lazy initialization is delegated to the lowered Rust/WASM ho
 ## 4. Structured Deterministic Concurrency & Replayable Scheduling
 
 ### 4.1 Explicit Exclusion of Bare Locks from Language Core
-Raw OS threads, bare `Mutex`/`RWLock`, and manual lock/unlock primitives are **excluded from ANL Language Core** to prevent deadlocks, data races, and non-deterministic scheduling bugs by AI programmers. Low-level thread pools, coroutines, and lock primitives reside safely inside the lowered Rust/WASM host runtime and Layer 3 libraries.
+Raw OS threads, bare `Mutex`/`RWLock`, and manual lock/unlock primitives are **excluded from YAANL Language Core** to prevent deadlocks, data races, and non-deterministic scheduling bugs by AI programmers. Low-level thread pools, coroutines, and lock primitives reside safely inside the lowered Rust/WASM host runtime and Layer 3 libraries.
 
 ### 4.2 Structured Fork-Join Parallelism (`par ... join`, `RFC-0002 v1.2`)
-```anl
+```yaanl
 n_joined: JoinedOut = par {
   b1: ScoreA = call "risk.sub_a@1.0.0"(order);
   b2: ScoreB = call "risk.sub_b@1.0.0"(order);
@@ -86,5 +86,5 @@ n_joined: JoinedOut = par {
 - **Deterministic Cancellation & Unwinding**: If any branch raises an uncaught functional exception, sibling branches are deterministically cancelled and all `finally` / `atomic` rollback handlers execute cleanly.
 
 ### 4.3 Deterministic Replay of Concurrent Shared-Memory Access
-- Whenever concurrent branches interact with shared `MemHandle` containers (`ExactStore`, `TraceLog`, `atomic(...)`), Layer 2 Runtime serializes operations through its monotonic **Logical Clock (`logical_seq`)** and records the exact total order into `anl.trace/v1`.
-- During `anl replay`, concurrent branches replay strictly along the recorded `logical_seq` interleaving, preserving **`100%` deterministic replay (`T2`, `A9`)** even across concurrent multi-carrier or multi-agent workloads.
+- Whenever concurrent branches interact with shared `MemHandle` containers (`ExactStore`, `TraceLog`, `atomic(...)`), Layer 2 Runtime serializes operations through its monotonic **Logical Clock (`logical_seq`)** and records the exact total order into `yaanl.trace/v1`.
+- During `yaanl replay`, concurrent branches replay strictly along the recorded `logical_seq` interleaving, preserving **`100%` deterministic replay (`T2`, `A9`)** even across concurrent multi-carrier or multi-agent workloads.

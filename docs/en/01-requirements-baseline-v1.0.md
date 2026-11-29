@@ -10,15 +10,15 @@
 
 ## 1. Mission & Strategic Objective
 
-Design and build **ANL (AI-Native Language)**—a rigorous, unambiguous, formally verifiable programming language and supporting toolchain designed from first principles around **AI/LLM inference and reasoning characteristics** rather than human working-memory habits.
+Design and build **YAANL (Yet Another AI-Native Language)**—a rigorous, unambiguous, formally verifiable programming language and supporting toolchain designed from first principles around **AI/LLM inference and reasoning characteristics** rather than human working-memory habits.
 
-ANL separates **formal deterministic computation** from **explicitly declared probabilistic neural computation**, enabling hybrid Ahead-of-Time (AOT) compilation into high-efficiency, low-energy, reproducible execution artifacts—ranging all the way down to pure traditional machine code in deterministic scenarios—while supporting multi-modal alignment interfaces and cross-generation model migration as cleanly decoupled toolchains.
+YAANL separates **formal deterministic computation** from **explicitly declared probabilistic neural computation**, enabling hybrid Ahead-of-Time (AOT) compilation into high-efficiency, low-energy, reproducible execution artifacts—ranging all the way down to pure traditional machine code in deterministic scenarios—while supporting multi-modal alignment interfaces and cross-generation model migration as cleanly decoupled toolchains.
 
 ---
 
 ## 2. Four-Layer System Boundary Model
 
-To prevent conceptual entanglement between language semantics, compiler mechanics, application frameworks, and multi-modal interfaces, the ANL ecosystem is strictly partitioned into **four independent layers**:
+To prevent conceptual entanglement between language semantics, compiler mechanics, application frameworks, and multi-modal interfaces, the YAANL ecosystem is strictly partitioned into **four independent layers**:
 
 ```text
 [X-Modal Inputs]
@@ -30,10 +30,10 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 |  - Cognitive Alignment & Intent Approximation (may use full LLMs)     |
 |  - Protocol / FFI / Binary / MCP Adaptation                           |
 +-----------------------------------------------------------------------+
-          |  Engineering Handoff Gate: 100% syntactically & statically valid ANL
+          |  Engineering Handoff Gate: 100% syntactically & statically valid YAANL
           v
 +-----------------------------------------------------------------------+
-| Layer 1: ANL Language Core (Analogy: Java Language Specification)     |
+| Layer 1: YAANL Language Core (Analogy: Java Language Specification)   |
 |  - Rigorous Unambiguous Syntax & Formalizable Deterministic Kernel    |
 |  - AI-Native Structural Organization (First-Principles Design)        |
 |  - Explicit Stochastic Primitive & Exception/Assertion Primitives     |
@@ -52,13 +52,13 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 +-----------------------------------+  +--------------------------------+
 ```
 
-> **Boundary Principle**: The External Interface Toolchain (Layer 4) and the Engineering Suite (Layer 3) are **not** part of the ANL Language Core (Layer 1). Each layer evolves at its own cadence and may use different underlying model technologies (e.g., Layer 4 may invoke frontier foundation models for cognitive alignment, while Layer 2 executes compact compiled machine code paired with lightweight carriers).
+> **Boundary Principle**: The External Interface Toolchain (Layer 4) and the Engineering Suite (Layer 3) are **not** part of the YAANL Language Core (Layer 1). Each layer evolves at its own cadence and may use different underlying model technologies (e.g., Layer 4 may invoke frontier foundation models for cognitive alignment, while Layer 2 executes compact compiled machine code paired with lightweight carriers).
 
 ---
 
 ## 3. Normative Requirements Matrix (Qualitative & Quantitative)
 
-### Layer 1: ANL Language Core (`C1`–`C5`)
+### Layer 1: YAANL Language Core (`C1`–`C5`)
 
 #### `C1` — Rigorous Syntax & Formally Verifiable Core
 - **Qualitative Definition**:
@@ -93,7 +93,7 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 
 #### `C4` — Separation of Specification & Implementation
 - **Qualitative Definition**:
-  - ANL programs shall structurally separate **immutable, model-agnostic Specifications** (formal contracts, type signatures, invariants, behavioral verification suites) from **mutable, model-targeted Implementations**.
+  - YAANL programs shall structurally separate **immutable, model-agnostic Specifications** (formal contracts, type signatures, invariants, behavioral verification suites) from **mutable, model-targeted Implementations**.
   - This separation serves as the formal semantic anchor for iterative bug fixing, compiler optimization, and cross-generation program rewriting (`T3`).
 - **Quantitative Acceptance Criteria**:
   - Any implementation rewrite or recompilation targeting a new model or framework must pass `100%` of the locked Specification's static and formal checks.
@@ -138,7 +138,7 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
   - Different models (e.g., a 7B model vs. a 400B model) are distinct compilation targets; cross-model output identity is not assumed.
   - For a fixed **Target Environment Fingerprint**—defined as `(Base Model Weight Hash, Carrier/Adapter/KG Version Hash, Inference Engine & Kernel Version, Decoding/Batching Determinism Policy, Seed)`—the compiled artifact shall execute reproducibly without uncontrolled routing or runtime drift.
   - **Dual-Axis Versioning**: Every compiled artifact and execution instance shall lock both:
-    1. **Program Axis**: ANL Specification & Source Code Version;
+    1. **Program Axis**: YAANL Specification & Source Code Version;
     2. **Target & Carrier Axis**: Target Environment Fingerprint & Assembled Carrier Versions.
 - **Quantitative Acceptance Criteria**:
   - Replay consistency under identical Target Environment Fingerprint, identical inputs, and seeded mode = `100%`.
@@ -148,7 +148,7 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 - **Qualitative Definition**:
   - The compiler toolchain shall support open-weight model integration and adapt to changes in underlying model weights or LLM inference frameworks.
   - When weights or frameworks evolve, the toolchain shall support:
-    1. **On-Demand Recompilation** of unchanged ANL source to the new target/carrier layout;
+    1. **On-Demand Recompilation** of unchanged YAANL source to the new target/carrier layout;
     2. **On-Demand Program Rewriting / Transpilation** that refactors the mutable Implementation layer against the locked Specification (`C4`) to exploit new model capabilities or framework optimizations.
 - **Quantitative Acceptance Criteria**:
   - Recompiled or rewritten artifacts must pass `100%` of the locked Specification's formal checks and meet the configured semantic regression equivalence threshold on the program's evaluation suite.
@@ -194,12 +194,12 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 
 #### `I1` — Multi-Modal Adaptation & Cognitive Alignment
 - **Qualitative Definition**:
-  - Provides independent, modular interface toolchains bridging external modalities—human natural language, legacy source code, compiled binaries, traditional APIs, and AI protocols (e.g., MCP)—into and out of ANL.
+  - Provides independent, modular interface toolchains bridging external modalities—human natural language, legacy source code, compiled binaries, traditional APIs, and AI protocols (e.g., MCP)—into and out of YAANL.
   - Explicitly decomposed into two distinct sub-capabilities:
     1. **Cognitive Alignment & Intent Approximation**: Iteratively translates ambiguous human or cross-modal inputs toward user intent (may leverage full foundation models independently of compiled execution sub-models). Recognizes that natural-language alignment has no absolute `100%` business perfection; residual requirement discrepancies are resolved through engineering iteration.
     2. **Interaction Implementation**: Deterministic protocol bindings, schema adapters, FFI, and MCP bridges.
 - **Quantitative Acceptance Criteria**:
-  - **Engineering Handoff Gate**: `100%` of ANL artifacts emitted by the Interface Toolchain into Layer 1/Layer 2 must pass ANL syntactic parsing and static type/contract validation prior to compilation or execution.
+  - **Engineering Handoff Gate**: `100%` of YAANL artifacts emitted by the Interface Toolchain into Layer 1/Layer 2 must pass YAANL syntactic parsing and static type/contract validation prior to compilation or execution.
 
 ---
 
@@ -207,11 +207,11 @@ To prevent conceptual entanglement between language semantics, compiler mechanic
 
 To prevent architectural sprawl, the following are explicitly declared **out of scope**:
 
-1. **No Cross-Model Open-Semantic Identity**: ANL does not guarantee identical outputs across different model architectures or parameter scales (e.g., 7B vs. 400B) on open-ended semantic tasks. Consistency is scoped to a fixed Target Environment Fingerprint (`T2`).
+1. **No Cross-Model Open-Semantic Identity**: YAANL does not guarantee identical outputs across different model architectures or parameter scales (e.g., 7B vs. 400B) on open-ended semantic tasks. Consistency is scoped to a fixed Target Environment Fingerprint (`T2`).
 2. **No Unchecked Natural-Language Direct Execution**: Free-form natural language is never executed directly by the Language Core; it must always pass through the Layer 4 Interface Toolchain and satisfy the syntactic/static Engineering Handoff Gate.
-3. **No Comparative Human-Language Benchmarking Mandate**: ANL's syntax and paradigm are not designed to mimic or compete against legacy human programming languages on human-centric readability or comparative benchmarks (`C2`).
+3. **No Comparative Human-Language Benchmarking Mandate**: YAANL's syntax and paradigm are not designed to mimic or compete against legacy human programming languages on human-centric readability or comparative benchmarks (`C2`).
 4. **No Automatic Black-Box Memory Selection**: The runtime does not silently swap between lossless and lossy memory strategies behind the programmer's back; memory selection is explicit via standard containers (`E1`).
-5. **No Product-Level Business Risk Governance**: Domain-specific regulatory compliance and product risk design belong to application teams using ANL, not to the ANL language specification.
+5. **No Product-Level Business Risk Governance**: Domain-specific regulatory compliance and product risk design belong to application teams using YAANL, not to the YAANL language specification.
 
 ---
 

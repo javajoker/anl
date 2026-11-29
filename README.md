@@ -1,4 +1,4 @@
-# ANL — AI-Native Language
+# YAANL — Yet Another AI-Native Language
 
 > **Language / 语言**: **English (Authoritative)** | [简体中文](./README.zh.md)
 >
@@ -8,9 +8,9 @@
 
 ## Overview
 
-**ANL (AI-Native Language)** is a rigorous, unambiguous, formally verifiable programming language and multi-layer toolchain designed from first principles around **AI/LLM reasoning and inference characteristics** rather than human working-memory conventions.
+**YAANL (Yet Another AI-Native Language)** is a rigorous, unambiguous, formally verifiable programming language and multi-layer toolchain designed from first principles around **AI/LLM reasoning and inference characteristics** rather than human working-memory conventions.
 
-ANL establishes a strict architectural boundary between:
+YAANL establishes a strict architectural boundary between:
 - **Deterministic, formally verifiable computation** compiled to efficient, low-energy traditional machine code;
 - **Explicitly declared probabilistic neural inference** (conceptually analogous to `Math.random()`) governed by deterministic assertion/exception semantics (`assert` / `Exception`), reproducible target environment fingerprints, and pluggable cost-optimized knowledge/workflow carriers (hardcoded logic, KG/RAG, fine-tuned sub-matrices, or distilled sub-models);
 - **Explicit memory container abstractions** (analogous to `Set` / `Map` / `List`) with formal fidelity and capability boundaries;
@@ -34,7 +34,7 @@ ANL establishes a strict architectural boundary between:
   - [`RFC-0003` — Hybrid AOT Compiler, Orthogonal Carrier Primitives & Deterministic Lowering](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)
   - [`RFC-0004` — Open Memory Container Contracts, Atomic Composition, Trace Replay & Provenance](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)
   - [`RFC-0005` — Multi-Modal Interface Toolchain, Handoff Gate & Human/AI Closed-Loop Workflows](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md)
-  - [`RFC-0006` — Business Package Ecosystem (`.anlp`), Dual-Axis Registry & Structured Concurrency](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md)
+  - [`RFC-0006` — Business Package Ecosystem (`.yaanlp`), Dual-Axis Registry & Structured Concurrency](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md)
 - **Scenarios & Execution Reference**: [Scenarios & Application Reference Guide](./docs/en/04-scenarios-and-application-guide.md) (self-contained entry guide for Stage 5/6)
 
 ---
@@ -46,9 +46,9 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
       |
       v
 [Layer 4] External Interface Toolchain  (Cognitive Alignment + Protocol Adapters)
-      |  --- Engineering Handoff Gate (100% Syntactically & Statically Valid ANL) ---
+      |  --- Engineering Handoff Gate (100% Syntactically & Statically Valid YAANL) ---
       v
-[Layer 1] ANL Language Core             (Formal Kernel + Stochastic/Exception Primitives + Spec/Impl Split)
+[Layer 1] YAANL Language Core             (Formal Kernel + Stochastic/Exception Primitives + Spec/Impl Split)
       |
       +---> [Layer 2] Hybrid AOT Compiler & Deterministic Runtime
       |      (Machine Code + Pluggable Carriers + Overlay Precedence + Dual-Axis Versioning + Rewriting)
@@ -73,7 +73,7 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | `RFC-0003`: Hybrid AOT Compiler & Carrier Primitives | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004`: Open Memory Contracts, Atomics & Trace Replay | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
 | `RFC-0005`: Interface Toolchain, Handoff & Closed-Loop Debug | [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md) | [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
-| `RFC-0006`: `.anlp` Package Ecosystem & Structured Concurrency | [`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md) | [`docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md) | `ACCEPTED` |
+| `RFC-0006`: `.yaanlp` Package Ecosystem & Structured Concurrency | [`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md) | [`docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md) | `ACCEPTED` |
 | Design RFCs Index | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `COMPLETE` |
 
 ---

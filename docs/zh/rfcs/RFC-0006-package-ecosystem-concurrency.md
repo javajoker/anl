@@ -1,4 +1,4 @@
-# RFC-0006：`.anlp` 业务包生态、双轴依赖仓库与结构化确定性并发
+# RFC-0006：`.yaanlp` 业务包生态、双轴依赖仓库与结构化确定性并发
 
 - **RFC 编号**：`RFC-0006`
 - **状态**：`ACCEPTED`（已决议通过）
@@ -10,16 +10,16 @@
 
 ---
 
-## 1. 三态业务工具包规范（`.anlp`）
+## 1. 三态业务工具包规范（`.yaanlp`）
 
-ANL 业务工程套件、外挂可观测插件（如 `jlog-anl`）、Saga 补偿框架、自定义记忆容器（`RFC-0004`）及领域知识/微调载体包统一以**三态混合包（`.anlp`，`anl.pkg/v1`）**形态发布与引用：
+YAANL 业务工程套件、外挂可观测插件（如 `jlog-yaanl`）、Saga 补偿框架、自定义记忆容器（`RFC-0004`）及领域知识/微调载体包统一以**三态混合包（`.yaanlp`，`yaanl.pkg/v1`）**形态发布与引用：
 
 ```text
-jlog-anl@1.2.0.anlp
-├── anl.pkg.json      # 签名清单：包名、SemVer、不可伪造的 domain/tier 导出签名、
+jlog-yaanl@1.2.0.yaanlp
+├── yaanl.pkg.json      # 签名清单：包名、SemVer、不可伪造的 domain/tier 导出签名、
 │                     # 模型兼容矩阵、显存载体加载策略、原语事件总线订阅声明
 ├── stubs/            # 极简 Spec-Only 接口存根（仅含 Spec + @ai-hint），防 AI 上下文膨胀
-├── ir/               # 规范 IR 单元（anl.ir/v1），参与跨包静态验证、内联优化与 T3 转写
+├── ir/               # 规范 IR 单元（yaanl.ir/v1），参与跨包静态验证、内联优化与 T3 转写
 ├── native/           # 可选原生插件（默认 ABI：WASM Component Model / WIT；高性能可选 Rust/C FFI）
 └── carriers/         # 可选预构建 L2 KG 快照或按 base_model_weight_hash 分桶的 L3 LoRA/蒸馏子模型变体
 ```
@@ -30,16 +30,16 @@ jlog-anl@1.2.0.anlp
 3. **跨包编译融合**：
    - 包内 `ir/` 单元参与全程序 SSA 下沉（Rust/LLVM/WASM）、跨包死代码消除与内联（`RFC-0003`）；
    - 包内 `native/` 插件默认通过 **WASM Component Model (WIT)** 跨平台沙箱绑定，高性能路径显式开放 Rust/C FFI；
-   - 包内 `carriers/` 直接并入项目 `anl.bundle/v1` 双轴清单；
-   - 横切治理包（如 `jlog-anl`）通过订阅层 2 原语事件总线（`RFC-0004` 第 6 节）零侵入介入业务运行。
+   - 包内 `carriers/` 直接并入项目 `yaanl.bundle/v1` 双轴清单；
+   - 横切治理包（如 `jlog-yaanl`）通过订阅层 2 原语事件总线（`RFC-0004` 第 6 节）零侵入介入业务运行。
 
 ---
 
-## 2. 双轴依赖解析与 `anl.lock` 锁文件
+## 2. 双轴依赖解析与 `yaanl.lock` 锁文件
 
-项目依赖通过 **`anl.lock`（`anl.lock/v1`）** 沿**双轴**锁定：
+项目依赖通过 **`yaanl.lock`（`yaanl.lock/v1`）** 沿**双轴**锁定：
 
-1. **程序逻辑轴**：锁定所有直接与传递依赖包的 `(pkg_id, semver, spec_hash, logical_hash)`。因 ANL 单元 ID 原生携带精确版本号（`"pkg/foo@1.2.0"`），**同进程天然支持同一包多版本共存**，根除菱形依赖冲突。
+1. **程序逻辑轴**：锁定所有直接与传递依赖包的 `(pkg_id, semver, spec_hash, logical_hash)`。因 YAANL 单元 ID 原生携带精确版本号（`"pkg/foo@1.2.0"`），**同进程天然支持同一包多版本共存**，根除菱形依赖冲突。
 2. **目标与载体轴**：锁定匹配的原生目标平台（`wasm32` / `x86_64-native` / `aarch64-native`）及匹配当前项目 `base_model_weight_hash` 的物理载体变体哈希。
 
 ### 模型-载体矩阵失配策略（杜绝静默乱码）
@@ -49,14 +49,14 @@ jlog-anl@1.2.0.anlp
 | :--- | :--- | :--- |
 | **`FAIL_BUILD`** | 编译期直接失败并输出结构化兼容诊断（`E_MODEL_MATRIX_MISMATCH`） | **默认安全策略** |
 | **`MATCH_EXACT`** | 优先从仓库拉取匹配 `BaseModel B` 的预构建变体 | 始终优先尝试 |
-| **`REBUILD_FROM_IR`** | 若 `.anlp` 含 `ir/` + `Spec` + 校准集，自动触发 `T3` 本地重编/适配 `BaseModel B` | 需显式授权开启 |
-| **`FALLBACK_EXPLICIT`** | 显式降级至 L2 KG 或 L4 基座模式，输出编译期告警并记入 `anl.bundle/v1` 血缘 | 需显式授权开启 |
+| **`REBUILD_FROM_IR`** | 若 `.yaanlp` 含 `ir/` + `Spec` + 校准集，自动触发 `T3` 本地重编/适配 `BaseModel B` | 需显式授权开启 |
+| **`FALLBACK_EXPLICIT`** | 显式降级至 L2 KG 或 L4 基座模式，输出编译期告警并记入 `yaanl.bundle/v1` 血缘 | 需显式授权开启 |
 
 ---
 
 ## 3. 重型载体生命周期与显存懒加载（VRAM Lazy Mount）
 
-普通代码与对象的懒初始化直接交由下沉的 Rust/WASM 宿主运行时（`OnceLock`、WASM 组件延迟实例化）解决。针对动辄数百 MB 至数 GB 的 AI 重型载体（LoRA 子矩阵、蒸馏子模型、大型 KG 索引），`anl.pkg.json` 与部署配置提供显式**载体加载策略**：
+普通代码与对象的懒初始化直接交由下沉的 Rust/WASM 宿主运行时（`OnceLock`、WASM 组件延迟实例化）解决。针对动辄数百 MB 至数 GB 的 AI 重型载体（LoRA 子矩阵、蒸馏子模型、大型 KG 索引），`yaanl.pkg.json` 与部署配置提供显式**载体加载策略**：
 
 - **`eager`**：进程启动时预驻显存/内存（服务低延迟核心路径）；
 - **`lazy`**：首次调用对应 `CarrierRef` 时挂载并常驻；
@@ -69,10 +69,10 @@ jlog-anl@1.2.0.anlp
 ## 4. 结构化确定性并发与可重放调度
 
 ### 4.1 严禁在语言本体暴露裸线程锁
-原始 OS 线程、裸 `Mutex`/`RWLock` 与手工加解锁原语**明确排除在 ANL 语言本体之外**，从根源避免 AI 程序员写出死锁与数据竞争。底层线程池、协程调度器与锁原语安全封装在下沉的 Rust/WASM 宿主运行时与层 3 标准库中。
+原始 OS 线程、裸 `Mutex`/`RWLock` 与手工加解锁原语**明确排除在 YAANL 语言本体之外**，从根源避免 AI 程序员写出死锁与数据竞争。底层线程池、协程调度器与锁原语安全封装在下沉的 Rust/WASM 宿主运行时与层 3 标准库中。
 
 ### 4.2 结构化 Fork-Join 并行原语（`par ... join`，同步至 `RFC-0002 v1.2`）
-```anl
+```yaanl
 n_joined: JoinedOut = par {
   b1: ScoreA = call "risk.sub_a@1.0.0"(order);
   b2: ScoreB = call "risk.sub_b@1.0.0"(order);
@@ -84,5 +84,5 @@ n_joined: JoinedOut = par {
 - **确定性取消与清理**：任一分支抛出未捕获功能性异常时，确定性取消兄弟分支并触发全部 `finally` / `atomic` 回滚清理。
 
 ### 4.3 共享记忆并发访问的确定性重放
-- 并发分支访问共享 `MemHandle` 容器（`ExactStore`、`TraceLog`、`atomic(...)`）时，层 2 运行时通过单调**逻辑时钟（`logical_seq`）**串行定序，并将完整全序原样录制进 `anl.trace/v1`；
-- `anl replay` 严格按已录制的 `logical_seq` 交错顺序复现并发调度，即使在多载体/多智能体并发场景下依然保证 **`100%` 确定性重放（`T2`、`A9`）**。
+- 并发分支访问共享 `MemHandle` 容器（`ExactStore`、`TraceLog`、`atomic(...)`）时，层 2 运行时通过单调**逻辑时钟（`logical_seq`）**串行定序，并将完整全序原样录制进 `yaanl.trace/v1`；
+- `yaanl replay` 严格按已录制的 `logical_seq` 交错顺序复现并发调度，即使在多载体/多智能体并发场景下依然保证 **`100%` 确定性重放（`T2`、`A9`）**。

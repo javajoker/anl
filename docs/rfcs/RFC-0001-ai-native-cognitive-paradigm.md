@@ -14,9 +14,9 @@
 
 Traditional programming languages were designed around human cognitive constraints: small working memory (~7±2 items), sequential file reading, heavy reliance on implicit lexical scope, deep class inheritance hierarchies, and imperative in-place state mutation.
 
-**ANL (AI-Native Language)** is designed from first principles around the physical and computational characteristics of **AI/LLM inference, autoregressive forward decoding, and machine-driven iterative engineering**—without attempting to mimic or benchmark against legacy human languages (`C2`).
+**YAANL (Yet Another AI-Native Language)** is designed from first principles around the physical and computational characteristics of **AI/LLM inference, autoregressive forward decoding, and machine-driven iterative engineering**—without attempting to mimic or benchmark against legacy human languages (`C2`).
 
-| Computational Dimension | AI / LLM Characteristics | Architectural Consequence for ANL |
+| Computational Dimension | AI / LLM Characteristics | Architectural Consequence for YAANL |
 | :--- | :--- | :--- |
 | **Generation Direction** | Unidirectional autoregressive forward decoding; retroactively rewriting earlier tokens is costly | Specifications, types, contracts, and dependencies MUST precede implementations (`A1`) |
 | **Attention vs. Indirection** | Strong parallel pattern matching within a local context window; sharp degradation across multi-hop indirection | Eliminate file-tree implicit scoping and deep inheritance; adopt atomic self-contained units (`A2`) |
@@ -36,7 +36,7 @@ Every downstream specification (starting with `RFC-0002`: Core Formal Grammar, T
 - **Rationale**: Activates full formal constraints in the model's attention context *before* autoregressive generation of `Impl`, while providing the immutable verification anchor required by `C1` and `C4`.
 
 ### `A2` — Atomic Semantic Units & Flat Explicit Dependency Graph
-- ANL rejects human file/directory implicit scoping and deep object-oriented inheritance hierarchies.
+- YAANL rejects human file/directory implicit scoping and deep object-oriented inheritance hierarchies.
 - Programs are organized as globally/project-unique addressable **Atomic Semantic Units**. Each unit header explicitly declares the signatures of its direct dependencies, forming a flat, statically resolvable dependency graph.
 - **Rationale**: Minimizes attention-hop depth, guarantees local self-containment for AI programmers, and minimizes edit blast radius during iterative patching.
 
@@ -47,7 +47,7 @@ Every downstream specification (starting with `RFC-0002`: Core Formal Grammar, T
 
 ### `A4` — Strong Static Refinement Types & Zero Implicit Behavior
 - All values carry strong static types augmented with **mathematical refinement constraints** (value bounds, cardinality, non-emptiness, structural invariants).
-- ANL enforces **zero implicit type coercion, zero implicit `null`, zero implicit default values, and zero silent failure swallowing**.
+- YAANL enforces **zero implicit type coercion, zero implicit `null`, zero implicit default values, and zero silent failure swallowing**.
 - **Rationale**: Eliminates ambiguity (`C1`) and pushes constraint violations deterministically to compile/static-verification time.
 
 ### `A5` — Static Explicit Computation Domains & Purity Tiers
@@ -63,8 +63,8 @@ Every downstream specification (starting with `RFC-0002`: Core Formal Grammar, T
 - **Rationale**: Ensures every probabilistic or risky execution boundary has explicit, deterministic engineering control rather than silent corruption.
 
 ### `A7` — Isomorphic Dual Representation (Canonical Semantic Graph ↔ Regular Linear Surface)
-- The single authoritative source representation of an ANL program is a **Canonical Structured Semantic Graph / Node-ID-Addressed AST (Canonical IR)**—eliminating whitespace, indentation, and formatting ambiguity.
-- ANL simultaneously defines a strictly bijective (lossless, 1-to-1 reversible) **Regular Linear Surface Projection** tailored for LLM reading/writing and Context-Free Grammar (CFG) constrained decoding.
+- The single authoritative source representation of an YAANL program is a **Canonical Structured Semantic Graph / Node-ID-Addressed AST (Canonical IR)**—eliminating whitespace, indentation, and formatting ambiguity.
+- YAANL simultaneously defines a strictly bijective (lossless, 1-to-1 reversible) **Regular Linear Surface Projection** tailored for LLM reading/writing and Context-Free Grammar (CFG) constrained decoding.
 - **Rationale**: Guarantees `0` syntactic ambiguity for formal verifiers and diff/patch tools while enabling `100%` syntax-valid generation under constrained decoding.
 
 ### `A8` — Machine-Consumable Structured Verification Feedback
@@ -82,7 +82,7 @@ Every downstream specification (starting with `RFC-0002`: Core Formal Grammar, T
   - Modifying an intermediate state during intervention deterministically invalidates stale tensor/KV-Cache handles, re-derives downstream forward state from the modified state, and records the intervention in the provenance trace (`T4`).
 
 ### `A10` — White-Box / Black-Box Stratification & Forward-Decode Goal-Satisfaction Equivalence
-- ANL explicitly distinguishes **synthesis/compilation non-uniqueness** from **deployed execution consistency**:
+- YAANL explicitly distinguishes **synthesis/compilation non-uniqueness** from **deployed execution consistency**:
   - **Synthesis & Compilation Phase**: Owing to autoregressive forward-decoding dynamics and target-specific carrier assembly, compiling the same `Spec` may yield structurally different `Impl` realizations or compiled artifacts. **Multiple distinct realizations are equally valid so long as each satisfies the locked `Spec` and achieves the business goal at runtime.**
   - **Deployed Execution Phase**: Once a specific compiled artifact is accepted and locked under its Dual-Axis Version (`T2`), execution under an identical Target Environment Fingerprint remains `100%` consistent and reproducible.
 - **Adjustable White-Box / Black-Box Granularity**:

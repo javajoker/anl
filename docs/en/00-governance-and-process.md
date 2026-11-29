@@ -1,6 +1,6 @@
 # Governance, Engineering Process & Documentation Policy
 
-> **Authoritative Source Notice**: The English documentation under `docs/en/` is the canonical, authoritative source of truth for the ANL (AI-Native Language) project. The Chinese documentation under `docs/zh/` is an aligned companion edition for broad semantic exploration and communication. In the event of any discrepancy or ambiguity between versions, the English specification prevails.
+> **Authoritative Source Notice**: The English documentation under `docs/en/` is the canonical, authoritative source of truth for the YAANL (Yet Another AI-Native Language) project. The Chinese documentation under `docs/zh/` is an aligned companion edition for broad semantic exploration and communication. In the event of any discrepancy or ambiguity between versions, the English specification prevails.
 
 ---
 

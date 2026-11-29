@@ -14,7 +14,7 @@
 
 若在语言本体文法中将记忆类型写死为封闭枚举，未来一旦涌现新型 AI 记忆范式（如持久 KV-Cache 池、测试时训练快权重、时序衰减情景记忆或 CRDT 多智能体黑板），核心文法将被迫破坏性修改。
 
-因此，层 1（`RFC-0002 v1.1+`）采用**开放的 `MemHandle<Trait, T>` 契约模型**，由**四维正交数学能力轴**刻画。所有标准库与第三方 `.anlp` 记忆容器必须声明其机器可读的**记忆能力画像（Memory Capability Profile）**：
+因此，层 1（`RFC-0002 v1.1+`）采用**开放的 `MemHandle<Trait, T>` 契约模型**，由**四维正交数学能力轴**刻画。所有标准库与第三方 `.yaanlp` 记忆容器必须声明其机器可读的**记忆能力画像（Memory Capability Profile）**：
 
 | 能力轴 | 取值空间 | 静态与运行期保证 |
 | :--- | :--- | :--- |
@@ -23,7 +23,7 @@
 | **3. 时序可变轴（Mutability）** | `AppendOnly` \| `VersionedMVCC` \| `BoundedEvicting(cap)` \| `TemporalDecaying(policy)` | 声明写入生命周期、容量淘汰策略或时间衰减语义 |
 | **4. 原子与并发轴（Atomicity）** | `AtomicRollback` \| `Compensable` \| `CRDTConvergent` | 判定容器在 `atomic(...)` 块内支持原生暂存回滚，还是需显式补偿或 CRDT 收敛 |
 
-> **向后与未来兼容保证**：未来任意新 AI 记忆技术均可通过 `.anlp` 业务包（`RFC-0006`）声明其四维能力画像无缝接入，**ANL 语言本体文法零破坏升级**，同时保持完整的无损/有损混用、容量上限与原子性静态检查。
+> **向后与未来兼容保证**：未来任意新 AI 记忆技术均可通过 `.yaanlp` 业务包（`RFC-0006`）声明其四维能力画像无缝接入，**YAANL 语言本体文法零破坏升级**，同时保持完整的无损/有损混用、容量上限与原子性静态检查。
 
 ---
 
@@ -46,7 +46,7 @@
 当 AI 程序员在同一步业务中混合读写多个记忆容器（例如同时修改 `ExactStore`、追加 `TraceLog`、更新 `WorkingBuffer` 并写入 `SemanticMemory`）时，若中途触发异常（`BoundExceeded`、`HallucinationDrift`、`CarrierFailure`），缺乏原子元语将导致**状态撕裂（Torn State）**并破坏确定性重放。
 
 ### 3.1 语言层极简元语（`RFC-0002 v1.1+`）
-```anl
+```yaanl
 n_res: OutType = atomic(m_exact, m_buf, m_trace) {
   ... // 在单一逻辑事务下混合读写多个记忆容器
   return val;
@@ -68,12 +68,12 @@ n_res: OutType = atomic(m_exact, m_buf, m_trace) {
 
 ## 4. 原生执行路径录制、精确重放与分叉热介入（`A9`、`T4`）
 
-### 4.1 执行轨迹协议（`anl.trace/v1`）
+### 4.1 执行轨迹协议（`yaanl.trace/v1`）
 原生面向 **AI-Native 程序员与自动化调试工具链**设计，**热路径不以人类可读为前提**：
 
 ```json
 {
-  "trace_version": "anl.trace/v1",
+  "trace_version": "yaanl.trace/v1",
   "trace_id": "tr_01J...",
   "parent_branch": null,
   "branch_point_seq": null,
@@ -96,7 +96,7 @@ n_res: OutType = atomic(m_exact, m_buf, m_trace) {
 ```
 
 ### 4.2 精确路径重放、不可变分叉介入与可选投影
-- **精确重放（`anl replay --trace <id> --stop-at <seam_id>`）**：
+- **精确重放（`yaanl replay --trace <id> --stop-at <seam_id>`）**：
   - 在 `D0` 确定性等级下，严格沿已录制的 `logical_seq` 全序（含并发定序事件）逐帧复现浮点矩阵与 KV-Cache 执行路径。
 - **介入即分叉（Fork-on-Intervention）**：
   - 在 `seam` 仅审核不修改状态时，零重算复用原 `kv_cache_ref`。
@@ -108,7 +108,7 @@ n_res: OutType = atomic(m_exact, m_buf, m_trace) {
 
 ## 5. 全链路血缘与四维故障归因（`T4`）
 
-所有输出值与状态变更均挂载血缘元数据（`anl.prov/v1`），形成可追溯血缘 DAG，支持将任意运行异常精确归因至四大根因域之一：
+所有输出值与状态变更均挂载血缘元数据（`yaanl.prov/v1`），形成可追溯血缘 DAG，支持将任意运行异常精确归因至四大根因域之一：
 
 | 归因域 | 精确根因锚点 |
 | :--- | :--- |
@@ -123,4 +123,4 @@ n_res: OutType = atomic(m_exact, m_buf, m_trace) {
 
 为保持层 2 极简并支撑丰富的业务可观测生态（承接 `RFC-0003` 第 5.2 节）：
 - 层 2 运行时仅发射严格有序、零业务逻辑的**原语事件流**（`unit_enter`、`unit_exit`、`seam_hit`、`infer_done`、`atomic_commit`、`atomic_abort`、`exception_raised`、`mem_op`）。
-- 业务可观测套件（如类 `jlog` 分级日志包 `jlog-anl`、合规归档器、能耗延迟分析器、人工审核告警器）均作为标准 **`.anlp` 业务包**（`RFC-0006`）订阅该事件流，由 AI 程序员按业务灵活配置分级与路由，无需改动语言本体代码。
+- 业务可观测套件（如类 `jlog` 分级日志包 `jlog-yaanl`、合规归档器、能耗延迟分析器、人工审核告警器）均作为标准 **`.yaanlp` 业务包**（`RFC-0006`）订阅该事件流，由 AI 程序员按业务灵活配置分级与路由，无需改动语言本体代码。

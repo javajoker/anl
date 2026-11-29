@@ -1,4 +1,4 @@
-# ANL — AI 原生编程语言（AI-Native Language）
+# YAANL — Yet Another AI-Native Language（AI 原生编程语言）
 
 > **Language / 语言**: [English (Authoritative)](./README.md) | **简体中文（配套版本）**
 >
@@ -8,9 +8,9 @@
 
 ## 项目简介
 
-**ANL（AI-Native Language）** 是一门从第一性原理出发、围绕 **AI/LLM 推理与思维特点**（而非人类工作记忆习惯）正向设计的严谨、无歧义、可形式化验证的编程语言及配套工具链体系。
+**YAANL（Yet Another AI-Native Language）** 是一门从第一性原理出发、围绕 **AI/LLM 推理与思维特点**（而非人类工作记忆习惯）正向设计的严谨、无歧义、可形式化验证的编程语言及配套工具链体系。
 
-ANL 在架构上清晰隔离以下四类能力：
+YAANL 在架构上清晰隔离以下四类能力：
 - **可形式化验证的确定性计算**：编译为高效、低能耗的传统机器语言执行；
 - **显式声明的概率神经网络推理**（类比 `Math.random()`）：结合确定性断言/异常原语（`assert` / `Exception`）、同构目标环境指纹及成本最优的多载体装配（硬编码、KG/RAG、微调子矩阵或独立蒸馏子模型），保证执行一致性与可控演进；
 - **显式记忆容器标准库**（类比 `Set` / `Map` / `List`）：由 AI 程序员按业务显式选用，各自固化可定性、可量化的保真度与能力边界；
@@ -34,7 +34,7 @@ ANL 在架构上清晰隔离以下四类能力：
   - [`RFC-0003` — 混合 AOT 编译器、正交载体原语与确定性下沉编译](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)（英文权威版：[`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)）
   - [`RFC-0004` — 开放记忆容器契约、混合原子组合、轨迹重放与血缘溯源](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md)（英文权威版：[`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)）
   - [`RFC-0005` — 外围多模态接口工具链、工程交接闸门与人机闭环工作流](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md)（英文权威版：[`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md)）
-  - [`RFC-0006` — `.anlp` 业务包生态、双轴依赖仓库与结构化确定性并发](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md)（英文权威版：[`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md)）
+  - [`RFC-0006` — `.yaanlp` 业务包生态、双轴依赖仓库与结构化确定性并发](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md)（英文权威版：[`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md)）
 - **场景与执行参考**：[典型场景与应用参考指南](./docs/zh/04-scenarios-and-application-guide.md)（阶段 5/6 自包含工程入口）
 
 ---
@@ -46,9 +46,9 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
       |
       v
 [层 4] 外围接口工具链          （认知对齐与意图逼近 + 协议适配，独立演进）
-      |  --- 工程交接闸门（100% 语法与静态类型合法的 ANL 程序）---
+      |  --- 工程交接闸门（100% 语法与静态类型合法的 YAANL 程序）---
       v
-[层 1] ANL 语言本体            （形式化确定性内核 + 显式概率/异常原语 + 规范/实现分离）
+[层 1] YAANL 语言本体            （形式化确定性内核 + 显式概率/异常原语 + 规范/实现分离）
       |
       +---> [层 2] 混合 AOT 编译器与确定性运行时
       |      （传统机器码 + 多载体装配 + 覆盖优先级 + 双轴版本 + 跨代转写）
@@ -73,7 +73,7 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
 | `RFC-0003`：混合 AOT 编译器与正交载体原语 | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
 | `RFC-0004`：开放记忆契约、原子组合与轨迹重放 | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
 | `RFC-0005`：外围接口工具链、交接闸门与人机闭环 | [`docs/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/rfcs/RFC-0005-interface-toolchain-handoff.md) | [`docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md`](./docs/zh/rfcs/RFC-0005-interface-toolchain-handoff.md) | `ACCEPTED` |
-| `RFC-0006`：`.anlp` 业务包生态与结构化确定性并发 | [`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md) | [`docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md) | `ACCEPTED` |
+| `RFC-0006`：`.yaanlp` 业务包生态与结构化确定性并发 | [`docs/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/rfcs/RFC-0006-package-ecosystem-concurrency.md) | [`docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md`](./docs/zh/rfcs/RFC-0006-package-ecosystem-concurrency.md) | `ACCEPTED` |
 | 设计 RFC 索引 | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `COMPLETE` |
 
 ---

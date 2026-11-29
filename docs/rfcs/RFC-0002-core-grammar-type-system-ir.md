@@ -13,10 +13,10 @@
 
 ## 1. Dual Representation & Logical Identity (`A7`, `T2`)
 
-ANL defines two strictly isomorphic representations of every semantic unit:
+YAANL defines two strictly isomorphic representations of every semantic unit:
 
-1. **Canonical IR (`anl.ir/v1`)** — The **single authoritative source of truth**, represented as a typed, node-ID-addressed graph serialized deterministically to canonical JSON (sorted keys, UTF-8, normalized numbers) or binary wire format.
-2. **Regular Linear Surface Form (`.anl`)** — A **1-to-1 bijective, lossless text projection** defined by an unambiguous LL(1)/CFG grammar tailored for LLM reading/writing and CFG-constrained decoding.
+1. **Canonical IR (`yaanl.ir/v1`)** — The **single authoritative source of truth**, represented as a typed, node-ID-addressed graph serialized deterministically to canonical JSON (sorted keys, UTF-8, normalized numbers) or binary wire format.
+2. **Regular Linear Surface Form (`.yaanl`)** — A **1-to-1 bijective, lossless text projection** defined by an unambiguous LL(1)/CFG grammar tailored for LLM reading/writing and CFG-constrained decoding.
 
 ### Bijection & Logical Hash Invariants
 - `parse(print(ir)) == ir` (structural isomorphism modulo key ordering).
@@ -273,12 +273,12 @@ Every `try` block guarantees deterministic execution of its `finally` block rega
 
 ---
 
-## 5. Canonical IR Schema (`anl.ir/v1`) & Verification Feedback Schema (`A7`, `A8`)
+## 5. Canonical IR Schema (`yaanl.ir/v1`) & Verification Feedback Schema (`A7`, `A8`)
 
 ### 5.1 Canonical IR Unit JSON Structure
 ```json
 {
-  "ir_version": "anl.ir/v1",
+  "ir_version": "yaanl.ir/v1",
   "unit_id": "risk.assess_order@1.0.0",
   "logical_hash": "sha256:<canonical-hash-excluding-metadata>",
   "domain": "stochastic",
@@ -316,7 +316,7 @@ Whenever parsing, static type/domain checking, or SMT contract verification fail
 
 ```json
 {
-  "schema": "anl.diag/v1",
+  "schema": "yaanl.diag/v1",
   "status": "FAILED",
   "phase": "type_check | domain_check | smt_verify | parse",
   "unit_id": "risk.assess_order@1.0.0",
@@ -338,9 +338,9 @@ Whenever parsing, static type/domain checking, or SMT contract verification fail
 
 To empirically stress-test `RFC-0002` before advancing to `RFC-0003` (Hybrid AOT Compiler), an initial experimental prototype (`Status: PROTOTYPE`, explicitly subject to complete rewrite) will be implemented in **Python** under `prototype/core/` covering:
 1. **Lexer & Recursive-Descent LL(1) Parser** matching Section 2 EBNF with zero ambiguity;
-2. **Bijective Canonical IR Converter** (`anl -> Canonical IR JSON -> anl` round-trip verification + `logical_hash` excluding `@ai-hint` / `@doc`);
+2. **Bijective Canonical IR Converter** (`yaanl -> Canonical IR JSON -> yaanl` round-trip verification + `logical_hash` excluding `@ai-hint` / `@doc`);
 3. **Static Verifier**: SSA dominance & single-assignment check, strong type & refinement well-formedness check, Domain Lattice & Tier A/B/C purity enforcement;
-4. **Structured Diagnostic Emitter** (`anl.diag/v1`) + pluggable SMT contract verification hook (e.g., Z3 for decidable `Spec` contracts).
+4. **Structured Diagnostic Emitter** (`yaanl.diag/v1`) + pluggable SMT contract verification hook (e.g., Z3 for decidable `Spec` contracts).
 
 ---
 
@@ -348,6 +348,6 @@ To empirically stress-test `RFC-0002` before advancing to `RFC-0003` (Hybrid AOT
 
 | Version | Date | Summary |
 | :--- | :--- | :--- |
-| `1.0` | `2026-11-29` | Initial frozen Core Formal Grammar, Type System, Dual Comments (`@ai-hint`/`@doc`), and Canonical IR (`anl.ir/v1`). |
+| `1.0` | `2026-11-29` | Initial frozen Core Formal Grammar, Type System, Dual Comments (`@ai-hint`/`@doc`), and Canonical IR (`yaanl.ir/v1`). |
 | `1.1` | `2026-11-29` | Per `RFC-0004`: replaced closed `MemKind` enum with open `MemTrait` identifier and added `atomic(...) [on_abort (...)]` primitive. |
-| `1.2` | `2026-11-29` | Per `RFC-0006` & consistency audit: added `pkg` dependency import, `par ... join` structured concurrency primitive, `deps.packages` in `anl.ir/v1`, explicit lexer precedence for `NODE_ID`/`CONTRACT_ID`, and `NODE_ID` support in `PathExpr`. |
+| `1.2` | `2026-11-29` | Per `RFC-0006` & consistency audit: added `pkg` dependency import, `par ... join` structured concurrency primitive, `deps.packages` in `yaanl.ir/v1`, explicit lexer precedence for `NODE_ID`/`CONTRACT_ID`, and `NODE_ID` support in `PathExpr`. |
