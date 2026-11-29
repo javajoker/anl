@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "yaanl-toolchain": {
+      "command": "bash",
+      "args": ["./mcp/run_mcp_server.sh"],
+      "description": "YAANL Toolchain Control Plane MCP Server (parse, format, verify, handoff_validate, build, run_native, self_drive_step, intervene_trace)"
+    }
+  }
+}

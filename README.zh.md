@@ -69,6 +69,7 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
 | 概念架构与分阶段路线图（`v1.1`） | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
 | 典型场景与应用参考指南 | [`docs/en/04-scenarios-and-application-guide.md`](./docs/en/04-scenarios-and-application-guide.md) | [`docs/zh/04-scenarios-and-application-guide.md`](./docs/zh/04-scenarios-and-application-guide.md) | `REFERENCE` |
 | Phase 1 执行计划（`M1`–`M4`） | [`docs/en/05-phase1-execution-plan.md`](./docs/en/05-phase1-execution-plan.md) | [`docs/zh/05-phase1-execution-plan.md`](./docs/zh/05-phase1-execution-plan.md) | `ACTIVE` |
+| Agent Harness、Skills 与 MCP 接入指南 | [`docs/en/06-agent-harness-and-mcp-guide.md`](./docs/en/06-agent-harness-and-mcp-guide.md) | [`docs/zh/06-agent-harness-and-mcp-guide.md`](./docs/zh/06-agent-harness-and-mcp-guide.md) | `ACTIVE` |
 | `RFC-0001`：AI 原生思维范式与语言特性 | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
 | `RFC-0002`（`v1.2`）：核心形式文法、类型系统与规范 IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`：混合 AOT 编译器与正交载体原语 | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
@@ -86,15 +87,19 @@ X 模态输入（人类自然语言 / 传统代码 / 机器程序 / MCP / API）
 ├── README.md              # 项目总览（英文权威版）
 ├── README.zh.md           # 项目总览（中文配套版）
 ├── docs/
-│   ├── en/                # 英文权威规范与基线文档
+│   ├── en/                # 英文权威规范、场景与接入指南
 │   ├── zh/                # 同步中文配套文档
-│   └── rfcs/              # 设计与技术 RFC 文档
-└── prototype/             # 实验性原型工作区（不稳定 / 随时可能推翻重写）
+│   └── rfcs/              # 设计与技术 RFC（RFC-0001..0006 全部通过）
+├── mcp/                   # 标准 Stdio MCP 服务器启动脚本与配置
+├── skills/                # 通用 LLM 技能包（skills/yaanl-engineer/SKILL.md）
+├── agents/                # 多 AI-Native 工程师团队角色规范
+├── harness/               # 通用 LLM 驱动框架、StdioMCPClient 与闭环测试
+└── prototype/             # 实验性四层原型工作区（不稳定 / 随时可能推翻重写）
     ├── README.md          # 原型模块成熟度登记表与易变性规则
-    ├── core/              # 层 1 原型区
-    ├── compiler/          # 层 2 原型区
-    ├── stdlib/            # 层 3 原型区
-    └── interface/         # 层 4 原型区
+    ├── core/              # 层 1 原型（M1）
+    ├── compiler/          # 层 2 原型（M2）
+    ├── stdlib/            # 层 3 原型（M3）
+    └── interface/         # 层 4 原型与 MCP 服务器（M4）
 ```
 
 > **原型易变性提示**：`prototype/` 目录用于支撑后续文档推演与工程实验。其中所有模块均处于**明确不稳定状态**，随着设计 RFC 的推进可能随时被完全推翻、重写或替换。当前状态见 [`prototype/README.md`](./prototype/README.md)。

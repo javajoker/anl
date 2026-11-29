@@ -69,6 +69,7 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | Conceptual Architecture & Roadmap (`v1.1`) | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
 | Scenarios & Application Reference Guide | [`docs/en/04-scenarios-and-application-guide.md`](./docs/en/04-scenarios-and-application-guide.md) | [`docs/zh/04-scenarios-and-application-guide.md`](./docs/zh/04-scenarios-and-application-guide.md) | `REFERENCE` |
 | Phase 1 Execution Plan (`M1`–`M4`) | [`docs/en/05-phase1-execution-plan.md`](./docs/en/05-phase1-execution-plan.md) | [`docs/zh/05-phase1-execution-plan.md`](./docs/zh/05-phase1-execution-plan.md) | `ACTIVE` |
+| Agent Harness, Skills & MCP Guide | [`docs/en/06-agent-harness-and-mcp-guide.md`](./docs/en/06-agent-harness-and-mcp-guide.md) | [`docs/zh/06-agent-harness-and-mcp-guide.md`](./docs/zh/06-agent-harness-and-mcp-guide.md) | `ACTIVE` |
 | `RFC-0001`: AI-Native Paradigm & Characteristics | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
 | `RFC-0002` (`v1.2`): Core Grammar, Types & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`: Hybrid AOT Compiler & Carrier Primitives | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
@@ -86,15 +87,19 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 ├── README.md              # Project overview (Authoritative English)
 ├── README.zh.md           # Project overview (Mirrored Chinese)
 ├── docs/
-│   ├── en/                # Canonical English specifications & baselines
+│   ├── en/                # Canonical English specifications, scenarios & guides
 │   ├── zh/                # Synchronized Chinese companion docs
-│   └── rfcs/              # Design & technical RFCs
-└── prototype/             # Experimental engineering scaffold (UNSTABLE / SUBJECT TO REWRITE)
+│   └── rfcs/              # Design & technical RFCs (RFC-0001..0006 ACCEPTED)
+├── mcp/                   # Standard stdio MCP server launcher & client config
+├── skills/                # Portable LLM skills (skills/yaanl-engineer/SKILL.md)
+├── agents/                # Multi-agent AI-Native Engineer role specs
+├── harness/               # Universal LLM harness, StdioMCPClient & closed-loop team tests
+└── prototype/             # Experimental 4-layer prototype (UNSTABLE / SUBJECT TO REWRITE)
     ├── README.md          # Module maturity registry & volatility rules
-    ├── core/              # Layer 1 prototype space
-    ├── compiler/          # Layer 2 prototype space
-    ├── stdlib/            # Layer 3 prototype space
-    └── interface/         # Layer 4 prototype space
+    ├── core/              # Layer 1 prototype (M1)
+    ├── compiler/          # Layer 2 prototype (M2)
+    ├── stdlib/            # Layer 3 prototype (M3)
+    └── interface/         # Layer 4 prototype + MCP server (M4)
 ```
 
 > **Prototype Volatility Notice**: The `prototype/` workspace exists to validate specifications and iterate on engineering hypotheses. Every module inside `prototype/` is **explicitly experimental** and may be completely overturned, rewritten, or discarded as Design RFCs progress. See [`prototype/README.md`](./prototype/README.md) for current module status.

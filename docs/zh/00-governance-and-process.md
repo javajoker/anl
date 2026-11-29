@@ -67,7 +67,8 @@ docs/
 │   ├── 02-glossary-and-terminology.md        # 权威双语精确术语表
 │   ├── 03-architecture-and-prototype-roadmap.md
 │   ├── 04-scenarios-and-application-guide.md # 典型场景与原型实现参考指南
-│   └── 05-phase1-execution-plan.md           # 阶段 5 执行计划（M1..M4）
+│   ├── 05-phase1-execution-plan.md           # 阶段 5 执行计划（M1..M4）
+│   └── 06-agent-harness-and-mcp-guide.md     # Agent Harness、Skills 与 MCP 接入指南
 ├── rfcs/                                     # 权威英文设计 RFC（RFC-0001..0006）
 └── zh/                                       # 同步中文配套文档（与 en/ 及 rfcs/ 一一对应）
     ├── 00-governance-and-process.md
@@ -76,6 +77,7 @@ docs/
     ├── 03-architecture-and-prototype-roadmap.md
     ├── 04-scenarios-and-application-guide.md
     ├── 05-phase1-execution-plan.md
+    ├── 06-agent-harness-and-mcp-guide.md
     └── rfcs/                                 # 同步中文配套 RFC
 ```
 

@@ -15,14 +15,14 @@ See [Governance & Prototype Volatility Policy](../docs/en/00-governance-and-proc
 | `prototype/core/` | Layer 1: YAANL Language Core | `PROTOTYPE` *(M1 Complete)* | Python 3.12 stdlib *(throwaway prototype per RFC-0002 v1.2)* | Formal LL(1) parser, bijective Canonical IR (`yaanl.ir/v1`), metadata-excluding `logical_hash`, static SSA/type/domain/purity/`atomic` verifier, built-in bounded prover, `yaanl.diag/v1` emitter & CLI (`pytest prototype/core/tests/`) |
 | `prototype/compiler/` | Layer 2: Compiler & Runtime | `PROTOTYPE` *(M2 Complete)* | Python → Rust/LLVM (`rustc`) *(per RFC-0003, RFC-0006)* | Hybrid AOT lowering (`yaanl.ir/v1` → Rust → standalone native binary + `par ... join` via `std::thread::scope`), `yaanl.bundle/v1` Dual-Axis Manifest, orthogonal `Hit/Miss/Reject` ABI, `OverlayChain` & `VerifyCascade` (`pytest prototype/compiler/tests/`) |
 | `prototype/stdlib/` | Layer 3: Stdlib & Eng. Suite | `PROTOTYPE` *(M3 Complete)* | Python 3.12 stdlib *(per RFC-0004, RFC-0006)* | Open 4-axis memory trait registry, foundational containers (`ExactStore`, `TraceLog`, `WorkingBuffer` w/ $L_{\text{eff}}$, `SemanticMemory`), `atomic` logical-clock rollback runtime, `yaanl.trace/v1` D0 replay & Fork-on-Intervention, Event Bus & `jlog-yaanl` (`pytest prototype/stdlib/tests/`) |
-| `prototype/interface/` | Layer 4: Interface Toolchain | `PROTOTYPE` *(M4 Complete)* | Python 3.12 stdlib *(per RFC-0005)* | `yaanl.handoff/v1` gate, mandatory Record-and-Replay `ToolRef` stubs, `yaanl.debug_feedback/v1` Path A/B human debug workflow & `ESCALATE_TO_ALIGNMENT` self-driving controller (`pytest prototype/interface/tests/`) |
+| `prototype/interface/` | Layer 4: Interface Toolchain | `PROTOTYPE` *(M4 + MCP Complete)* | Python 3.12 stdlib *(per RFC-0005)* | `yaanl.handoff/v1` gate, mandatory Record-and-Replay `ToolRef` stubs, `yaanl.debug_feedback/v1` Path A/B human debug workflow, `ESCALATE_TO_ALIGNMENT` controller, and standard JSON-RPC 2.0 Stdio MCP Server (`mcp/run_mcp_server.sh`) |
 
-> **Run Full Phase 1 Vertical Slice Test Suite**:
+> **Run Full Phase 1 + Multi-Agent MCP Closed-Loop Test Suite**:
 > ```bash
-> pytest -v prototype/
+> pytest -v prototype/ harness/
 > ```
 >
-> **Self-Contained Starting Guide**: See [`docs/en/04-scenarios-and-application-guide.md`](../docs/en/04-scenarios-and-application-guide.md) (Golden Scenarios 1–8) and [`docs/en/05-phase1-execution-plan.md`](../docs/en/05-phase1-execution-plan.md) (`M1`–`M4` Milestones).
+> **Self-Contained Starting Guides**: See [`docs/en/04-scenarios-and-application-guide.md`](../docs/en/04-scenarios-and-application-guide.md), [`docs/en/05-phase1-execution-plan.md`](../docs/en/05-phase1-execution-plan.md), and [`docs/en/06-agent-harness-and-mcp-guide.md`](../docs/en/06-agent-harness-and-mcp-guide.md).
 
 ---
 
