@@ -1,0 +1,19 @@
+# ANL Design RFCs
+
+> **Authoritative Source Notice**: All accepted RFCs are authored in English as the canonical specification. Companion Chinese summaries or translations may be added alongside or under `docs/zh/` as needed.
+
+This directory tracks technical and architectural Requests for Comments (RFCs) produced during Stage 4 (**Design**) and beyond of the [ANL Engineering Lifecycle](../en/00-governance-and-process.md).
+
+## RFC Index
+
+| RFC ID | Title | Scope | Status |
+| :--- | :--- | :--- | :--- |
+| `RFC-0001` | AI-Native Cognitive Paradigm & Core Language Characteristics | Layer 1 (`C2`, `C5`) | `PLANNED` |
+| `RFC-0002` | Core Formal Grammar, Type System & Canonical IR | Layer 1 (`C1`, `C3`, `C4`) | `PLANNED` |
+| `RFC-0003` | Hybrid AOT Compiler, Multi-Carrier Assembly & Overlay Precedence | Layer 2 (`T1`, `T2`) | `PLANNED` |
+| `RFC-0004` | Explicit Memory Container Contracts & Runtime Trace/Provenance | Layer 2 & 3 (`E1`, `T4`) | `PLANNED` |
+| `RFC-0005` | Multi-Modal Interface Toolchain & Engineering Handoff Protocol | Layer 4 (`I1`) | `PLANNED` |
+
+## RFC Lifecycle States
+
+`DRAFT` → `IN-REVIEW` → `ACCEPTED` | `REJECTED` | `SUPERSEDED`

@@ -1,0 +1,17 @@
+# OS & Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Build & local caches
+build/
+dist/
+target/
+__pycache__/
+*.pyc
+.venv/
+node_modules/
+*.log

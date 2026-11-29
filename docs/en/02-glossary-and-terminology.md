@@ -1,0 +1,29 @@
+# Authoritative Bilingual Terminology & Precision Glossary
+
+- **Document Status**: `BASELINE`
+- **Version**: `1.0`
+- **Authoritative Edition**: English (`docs/en/02-glossary-and-terminology.md`)
+
+> **Purpose**: Establish exact, unambiguous definitions for all core terms across English and Chinese so that broad semantic exploration in Chinese never introduces terminological drift into formal specifications or implementations.
+
+---
+
+| Canonical English Term | Chinese Term | Precise Definition | Explicitly NOT This |
+| :--- | :--- | :--- | :--- |
+| **ANL Language Core** | AI 原生语言本体 | The minimal, unambiguous language specification (grammar, type system, deterministic core semantics, explicit stochastic & exception primitives, Spec/Impl separation). Analogous to the Java Language Specification. | Not the interface LLM, not the business engineering framework, not external MCP servers. |
+| **Deterministic Kernel** | 确定性内核 | The subset of ANL semantics whose execution is 100% deterministic and mathematically formally verifiable (types, control flow, pure symbolic operations, explicit assertions/contracts). | Not neural inference weights or probabilistic decoding steps. |
+| **Stochastic Primitive** | 概率推理原语 | An explicit language construct (analogous to `Math.random()`) used whenever a business module invokes probabilistic neural inference, supporting Seeded Replay and Bounded Stochastic modes. | Not an implicit side effect hidden inside ordinary deterministic statements. |
+| **Execution Consistency** | 执行一致性 | Reproducing the exact same execution trace and output given identical inputs, identical state, identical seed, and an identical Target Environment Fingerprint. | Not synonymous with business correctness (a program can be 100% consistent yet contain a reproducible business bug or hallucination). |
+| **Target Environment Fingerprint** | 目标环境指纹 | The immutable tuple `(Base Weight Hash, Carrier/Adapter/KG Hash, Inference Engine & Kernel Version, Determinism Policy, Seed)` uniquely defining a target execution environment. | Not merely a model family name (e.g., "7B" or "v2") without exact weight/runtime hashes. |
+| **Hybrid AOT Compilation** | 混合静态编译 (AOT) | Compiling an ANL program into traditional machine code for deterministic paths paired with cost-optimized knowledge/workflow carriers for neural/semantic paths. | Not sending raw prompts to a frontier foundation model at runtime to replay every step. |
+| **Knowledge & Workflow Carrier** | 知识与工作流载体 | The pluggable physical backend compiled/assembled for specialized knowledge and temporal workflow constraints: Hardcoded Logic, KG/RAG, Fine-Tuned Sub-Matrix (LoRA/Adapter), or Distilled Sub-Model. | Not hardcoded exclusively to full model distillation. |
+| **Overlay Precedence** | 复合覆盖优先级 | The deterministic conflict-resolution order when multiple carriers coexist (e.g., major distilled weights + minor KG/hardcoded patch): `Hardcoded > KG/Rule Overlay > Sub-Matrix > Base Model`. | Not undefined or probabilistic blending between conflicting version patches. |
+| **Degeneration Tiers** | 退化纯度分级 | Static classification of an ANL module's AI dependency: **Tier A** (Pure Symbolic → pure machine code, zero AI runtime), **Tier B** (Closed-Domain Crystallizable → machine code + compact carrier), **Tier C** (Open-Domain Neural → bound to target model runtime). | Not claiming open-ended natural-language intent recognition can compile into pure static x86 code. |
+| **Dual-Axis Versioning** | 双轴版本锚定 | Joint immutable versioning along both the **Program Axis** (ANL Spec & Source version) and the **Target & Carrier Axis** (Target Environment Fingerprint & carrier versions). | Not tracking only Git commits without locking model/carrier artifacts. |
+| **Explicit Memory Container** | 显式记忆容器 | Standard-library memory abstractions (analogous to `Set`/`Map`/`List`) chosen explicitly by the AI programmer, each carrying formal fidelity and capacity contracts (`ExactStore`, `WorkingBuffer`, `SemanticMemory`, `TraceLog`). | Not opaque automatic runtime paging that silently downgrades lossless state into lossy summaries. |
+| **Effective Context Limit ($L_{\text{eff}}$)** | 有效无损上下文上限 | The empirically measured maximum working context size on a specific target model $M$ within which key-information recall/reasoning accuracy remains at or above a declared threshold. | Not the marketing maximum context window ($L_{\max}$) advertised by a model vendor. |
+| **Specification / Implementation Separation** | 规范与实现分离 | Structurally separating immutable, model-agnostic formal contracts & verification suites (Specification) from mutable, model-targeted execution logic (Implementation). | Not comments or optional docstrings detached from compiler verification. |
+| **Semantics-Preserving Rewriting** | 语义等价转写 | Toolchain-driven refactoring of an ANL Implementation layer when underlying model weights or frameworks change, verified against the locked Specification and regression suite. | Not unconstrained LLM self-modification without formal contract validation. |
+| **Cognitive Alignment** | 认知对齐 | The Layer 4 Interface Toolchain process that iteratively approximates user intent from natural language or other modalities into valid ANL constructs. Inherently approximate; refined via iteration. | Not a formally provable 100% error-free intent oracle; not part of the Language Core. |
+| **Engineering Handoff Gate** | 工程交接闸门 | The strict boundary between Layer 4 (Interface Toolchain) and Layer 1/2 (Core/Compiler) requiring 100% syntactic and static type/contract validity before compilation or execution. | Not a guarantee that business requirements have zero human misunderstanding. |
+| **Provenance** | 血缘溯源 | End-to-end metadata attributing every runtime value and state change to either an exact deterministic code statement or a specific model/carrier version, input snapshot, and seed. | Not unstructured debug print logs. |

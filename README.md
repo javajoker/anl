@@ -1,0 +1,85 @@
+# ANL — AI-Native Language
+
+> **Language / 语言**: **English (Authoritative)** | [简体中文](./README.zh.md)
+>
+> **Authoritative Source Notice**: English documentation (`README.md` and `docs/en/`) is the canonical specification of this project. Chinese documents are synchronized companions; in case of any ambiguity or conflict, the English version prevails.
+
+---
+
+## Overview
+
+**ANL (AI-Native Language)** is a rigorous, unambiguous, formally verifiable programming language and multi-layer toolchain designed from first principles around **AI/LLM reasoning and inference characteristics** rather than human working-memory conventions.
+
+ANL establishes a strict architectural boundary between:
+- **Deterministic, formally verifiable computation** compiled to efficient, low-energy traditional machine code;
+- **Explicitly declared probabilistic neural inference** (conceptually analogous to `Math.random()`) governed by deterministic assertion/exception semantics (`assert` / `Exception`), reproducible target environment fingerprints, and pluggable cost-optimized knowledge/workflow carriers (hardcoded logic, KG/RAG, fine-tuned sub-matrices, or distilled sub-models);
+- **Explicit memory container abstractions** (analogous to `Set` / `Map` / `List`) with formal fidelity and capability boundaries;
+- **Decoupled external interface toolchains** handling multi-modal cognitive alignment (human natural language, legacy code, binaries, APIs, MCP) outside the Language Core.
+
+---
+
+## Current Project Stage
+
+```text
+[x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
+                                                    |
+                                                    v
+[ ] 4. Design (Next: RFC-0001)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+```
+
+- **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
+- **Next Design Milestone**: `RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics
+
+---
+
+## Four-Layer Architecture
+
+```text
+X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
+      |
+      v
+[Layer 4] External Interface Toolchain  (Cognitive Alignment + Protocol Adapters)
+      |  --- Engineering Handoff Gate (100% Syntactically & Statically Valid ANL) ---
+      v
+[Layer 1] ANL Language Core             (Formal Kernel + Stochastic/Exception Primitives + Spec/Impl Split)
+      |
+      +---> [Layer 2] Hybrid AOT Compiler & Deterministic Runtime
+      |      (Machine Code + Pluggable Carriers + Overlay Precedence + Dual-Axis Versioning + Rewriting)
+      |
+      +---> [Layer 3] Standard Library & Engineering Suite
+             (Explicit Memory Containers + Retries/Saga + Sandbox + Budgets + Audit)
+```
+
+---
+
+## Documentation Index
+
+| Document | English (Canonical) | Chinese (Companion) | Status |
+| :--- | :--- | :--- | :--- |
+| Governance & Engineering Process | [`docs/en/00-governance-and-process.md`](./docs/en/00-governance-and-process.md) | [`docs/zh/00-governance-and-process.md`](./docs/zh/00-governance-and-process.md) | `BASELINE` |
+| Requirements Baseline Resolution v1.0 | [`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md) | [`docs/zh/01-requirements-baseline-v1.0.md`](./docs/zh/01-requirements-baseline-v1.0.md) | `RESOLVED / BASELINE` |
+| Bilingual Precision Glossary | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
+| Conceptual Architecture & Roadmap | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
+| Design RFCs | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `UPCOMING` |
+
+---
+
+## Repository Layout & Prototype Notice
+
+```text
+.
+├── README.md              # Project overview (Authoritative English)
+├── README.zh.md           # Project overview (Mirrored Chinese)
+├── docs/
+│   ├── en/                # Canonical English specifications & baselines
+│   ├── zh/                # Synchronized Chinese companion docs
+│   └── rfcs/              # Design & technical RFCs
+└── prototype/             # Experimental engineering scaffold (UNSTABLE / SUBJECT TO REWRITE)
+    ├── README.md          # Module maturity registry & volatility rules
+    ├── core/              # Layer 1 prototype space
+    ├── compiler/          # Layer 2 prototype space
+    ├── stdlib/            # Layer 3 prototype space
+    └── interface/         # Layer 4 prototype space
+```
+
+> **Prototype Volatility Notice**: The `prototype/` workspace exists to validate specifications and iterate on engineering hypotheses. Every module inside `prototype/` is **explicitly experimental** and may be completely overturned, rewritten, or discarded as Design RFCs progress. See [`prototype/README.md`](./prototype/README.md) for current module status.
