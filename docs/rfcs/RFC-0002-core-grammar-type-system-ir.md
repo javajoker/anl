@@ -2,7 +2,7 @@
 
 - **RFC ID**: `RFC-0002`
 - **Status**: `ACCEPTED`
-- **Version**: `1.0`
+- **Version**: `1.1` *(Updated per `RFC-0004`: open `MemTrait` & `atomic` primitive)*
 - **Authoritative Edition**: English (`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`)
 - **Companion Chinese Edition**: [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](../zh/rfcs/RFC-0002-core-grammar-type-system-ir.md)
 - **Depends On**: [`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md), [Requirements Baseline v1.0](../en/01-requirements-baseline-v1.0.md)
@@ -62,10 +62,12 @@ Tier         ::= 'A' | 'B' | 'C'
 DepsBlock    ::= 'deps' '{' DepEntry* '}'
 DepEntry     ::= 'unit' UNIT_REF ':' Domain '(' TypeList? ')' '->' Type ';'
                | 'carrier' STRING ':' 'CarrierRef' '<' Type ',' Type '>' ';'
-               | 'mem' STRING ':' 'MemHandle' '<' MemKind ',' Type '>' ';'
+               | 'mem' STRING ':' 'MemHandle' '<' MemTrait ',' Type '>' ';'
                | 'tool' STRING ':' 'ToolRef' '<' Type ',' Type '>' ';'
 
-MemKind      ::= 'ExactStore' | 'WorkingBuffer' | 'SemanticMemory' | 'TraceLog'
+(* Open extensible memory trait identifier governed by RFC-0004 4-axis capability profiles;
+   standard built-ins include ExactStore, WorkingBuffer, SemanticMemory, TraceLog, LatentMemory *)
+MemTrait     ::= IDENT
 
 TypesBlock   ::= 'types' '{' TypeDecl* '}'
 TypeDecl     ::= 'record' IDENT '{' FieldDecl (',' FieldDecl)* ','? '}' ';'
@@ -103,7 +105,7 @@ BaseType     ::= 'Bool' | 'Int64' | 'Float64' | 'Bytes' | 'Text' | 'Unit'
                | 'Seq' '<' Type '>'
                | 'Map' '<' Type ',' Type '>'
                | 'Option' '<' Type '>'
-               | 'MemHandle' '<' MemKind ',' Type '>'
+               | 'MemHandle' '<' MemTrait ',' Type '>'
                | 'StateFrame' '<' Type '>'
                | 'CarrierRef' '<' Type ',' Type '>'
                | 'ToolRef' '<' Type ',' Type '>'
@@ -156,6 +158,7 @@ Expr         ::= PureOpExpr
                | MatchExpr
                | LoopExpr
                | TryExpr
+               | AtomicExpr
                | InferExpr
                | SeamExpr
                | FrameOpExpr
@@ -183,6 +186,11 @@ LoopBound    ::= 'max' ':' INT64 | 'unbounded'
 TryExpr      ::= 'try' BlockBody CatchClause+ FinallyClause?
 CatchClause  ::= 'catch' '(' IDENT ':' ExcList ')' BlockBody
 FinallyClause::= 'finally' '{' Stmt* '}'
+
+(* Mixed-Container Atomic Composition Primitive — governed by RFC-0004 Atomicity Axis *)
+AtomicExpr   ::= 'atomic' '(' MemRefList ')' BlockBody OnAbortClause?
+MemRefList   ::= STRING (',' STRING)*
+OnAbortClause::= 'on_abort' '(' IDENT ')' BlockBody
 
 (* Explicit Stochastic Primitives — analogous to Math.random() *)
 InferExpr    ::= 'infer' '.' 'seeded' '(' NamedArgList ')'
@@ -222,7 +230,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 | Operation Category | Minimum Required Unit Domain | Notes |
 | :--- | :--- | :--- |
 | `PureOpExpr`, `ConstructExpr`, `FieldExpr`, `MatchExpr`, `LoopExpr`, `AssertStmt`, `TryExpr`, calling `pure` unit | `pure` | Tier A eligible; zero AI runtime dependency |
-| `MemOpExpr`, `tool.project`, calling `effect` unit | `effect` | Deterministic given explicit external/memory state |
+| `MemOpExpr`, `AtomicExpr`, `tool.project`, calling `effect` unit | `effect` | Deterministic given explicit external/memory state |
 | `InferExpr` (`infer.seeded` / `infer.sample`), `SeamExpr`, `frame.value`, calling `stochastic` unit | `stochastic` | Explicit neural/carrier domain |
 
 **Static Tier Rules**:

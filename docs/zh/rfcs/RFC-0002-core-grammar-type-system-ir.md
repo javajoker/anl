@@ -2,7 +2,7 @@
 
 - **RFC 编号**：`RFC-0002`
 - **状态**：`ACCEPTED`（已决议通过）
-- **版本**：`1.0`
+- **版本**：`1.1` *（依据 `RFC-0004` 修订：开放 `MemTrait` 与增补 `atomic` 原子元语）*
 - **权威版本**：英文版 [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](../../rfcs/RFC-0002-core-grammar-type-system-ir.md)（如存在语义分歧，以英文版为准）
 - **前置依赖**：[`RFC-0001`](./RFC-0001-ai-native-cognitive-paradigm.md)、[需求基线决议 v1.0](../01-requirements-baseline-v1.0.md)
 - **覆盖需求**：`C1`、`C3`、`C4`、`C5`、`A1`–`A10`、`T1`（静态纯度分级）、`T2`（逻辑内容哈希）
@@ -61,10 +61,12 @@ Tier         ::= 'A' | 'B' | 'C'
 DepsBlock    ::= 'deps' '{' DepEntry* '}'
 DepEntry     ::= 'unit' UNIT_REF ':' Domain '(' TypeList? ')' '->' Type ';'
                | 'carrier' STRING ':' 'CarrierRef' '<' Type ',' Type '>' ';'
-               | 'mem' STRING ':' 'MemHandle' '<' MemKind ',' Type '>' ';'
+               | 'mem' STRING ':' 'MemHandle' '<' MemTrait ',' Type '>' ';'
                | 'tool' STRING ':' 'ToolRef' '<' Type ',' Type '>' ';'
 
-MemKind      ::= 'ExactStore' | 'WorkingBuffer' | 'SemanticMemory' | 'TraceLog'
+(* 开放可扩展记忆 Trait 标识，受 RFC-0004 四维能力画像约束；
+   标准库预置 ExactStore, WorkingBuffer, SemanticMemory, TraceLog, LatentMemory *)
+MemTrait     ::= IDENT
 
 TypesBlock   ::= 'types' '{' TypeDecl* '}'
 TypeDecl     ::= 'record' IDENT '{' FieldDecl (',' FieldDecl)* ','? '}' ';'
@@ -102,7 +104,7 @@ BaseType     ::= 'Bool' | 'Int64' | 'Float64' | 'Bytes' | 'Text' | 'Unit'
                | 'Seq' '<' Type '>'
                | 'Map' '<' Type ',' Type '>'
                | 'Option' '<' Type '>'
-               | 'MemHandle' '<' MemKind ',' Type '>'
+               | 'MemHandle' '<' MemTrait ',' Type '>'
                | 'StateFrame' '<' Type '>'
                | 'CarrierRef' '<' Type ',' Type '>'
                | 'ToolRef' '<' Type ',' Type '>'
@@ -155,6 +157,7 @@ Expr         ::= PureOpExpr
                | MatchExpr
                | LoopExpr
                | TryExpr
+               | AtomicExpr
                | InferExpr
                | SeamExpr
                | FrameOpExpr
@@ -182,6 +185,11 @@ LoopBound    ::= 'max' ':' INT64 | 'unbounded'
 TryExpr      ::= 'try' BlockBody CatchClause+ FinallyClause?
 CatchClause  ::= 'catch' '(' IDENT ':' ExcList ')' BlockBody
 FinallyClause::= 'finally' '{' Stmt* '}'
+
+(* 混合记忆容器原子组合元语 —— 受 RFC-0004 原子性轴约束 *)
+AtomicExpr   ::= 'atomic' '(' MemRefList ')' BlockBody OnAbortClause?
+MemRefList   ::= STRING (',' STRING)*
+OnAbortClause::= 'on_abort' '(' IDENT ')' BlockBody
 
 (* 显式概率推理原语 —— 类比 Math.random() *)
 InferExpr    ::= 'infer' '.' 'seeded' '(' NamedArgList ')'
@@ -221,7 +229,7 @@ $$\text{pure} \sqsubset \text{effect} \sqsubset \text{stochastic}$$
 | 操作类别 | 单元最低域要求 | 说明 |
 | :--- | :--- | :--- |
 | `PureOpExpr`、`ConstructExpr`、`FieldExpr`、`MatchExpr`、`LoopExpr`、`AssertStmt`、`TryExpr`、调用 `pure` 单元 | `pure` | 满足 Tier A 资格，零 AI 运行时依赖 |
-| `MemOpExpr`、`tool.project`、调用 `effect` 单元 | `effect` | 在给定显式外部/记忆状态下完全确定 |
+| `MemOpExpr`、`AtomicExpr`、`tool.project`、调用 `effect` 单元 | `effect` | 在给定显式外部/记忆状态下完全确定 |
 | `InferExpr`（`infer.seeded` / `infer.sample`）、`SeamExpr`、`frame.value`、调用 `stochastic` 单元 | `stochastic` | 显式概率推理与载体域 |
 
 **静态纯度分级硬规则**：

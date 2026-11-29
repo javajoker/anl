@@ -24,15 +24,16 @@ ANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[>] 4. Design (RFC-0001..0003 ACCEPTED | Next: RFC-0004)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+[>] 4. Design (RFC-0001..0004 ACCEPTED | Next: RFC-0005)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
 - **Accepted Design RFCs**:
   - [`RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)
-  - [`RFC-0002` — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
+  - [`RFC-0002` (`v1.1`) — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
   - [`RFC-0003` — Hybrid AOT Compiler, Orthogonal Carrier Primitives & Deterministic Lowering](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md)
-- **Next Design Milestone**: `RFC-0004` — Explicit Memory Container Contracts & Runtime Trace/Provenance (or start `prototype/core/` validation prototype)
+  - [`RFC-0004` — Open Memory Container Contracts, Atomic Composition, Trace Replay & Provenance](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md)
+- **Upcoming Design RFCs**: `RFC-0005` (Multi-Modal Interface Toolchain) → `RFC-0006` (`.anlp` Business Package Ecosystem & Structured Concurrency)
 
 ---
 
@@ -67,7 +68,8 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | `RFC-0001`: AI-Native Paradigm & Characteristics | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
 | `RFC-0002`: Core Grammar, Type System & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | `RFC-0003`: Hybrid AOT Compiler & Carrier Primitives | [`docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | [`docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md`](./docs/zh/rfcs/RFC-0003-hybrid-aot-compiler-carriers.md) | `ACCEPTED` |
-| Design RFCs Index | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
+| `RFC-0004`: Open Memory Contracts, Atomics & Trace Replay | [`docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | [`docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md`](./docs/zh/rfcs/RFC-0004-memory-contracts-trace-provenance.md) | `ACCEPTED` |
+| Design RFCs Index (`RFC-0005..0006` Planned) | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
 
