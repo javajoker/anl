@@ -24,7 +24,7 @@ YAANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[x] 4. Design (RFC-0001..0006 ALL ACCEPTED)  -->  [x] 5. Execution Plan  -->  [>] 6. Prototype Implementation (M1 DONE)
+[x] 4. Design (RFC-0001..0006 ALL ACCEPTED)  -->  [x] 5. Execution Plan  -->  [>] 6. Prototype Implementation (M1–M2 DONE)
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
