@@ -12,7 +12,7 @@ See [Governance & Prototype Volatility Policy](../docs/en/00-governance-and-proc
 
 | Module Path | Architectural Layer | Current Status | Implementation Tech Stack | Scope / Notes |
 | :--- | :--- | :--- | :--- | :--- |
-| `prototype/core/` | Layer 1: ANL Language Core | `CONCEPT` | *Undecided (awaits RFC-0001/0002)* | Formal grammar parser, Canonical IR, static type/contract verifier, purity classifier (Tier A/B/C) |
+| `prototype/core/` | Layer 1: ANL Language Core | `READY-FOR-PROTOTYPE` | Python *(initial throwaway prototype per RFC-0002)* | Formal grammar parser, bijective Canonical IR (`anl.ir/v1`), static type/domain/purity verifier, `anl.diag/v1` emitter |
 | `prototype/compiler/` | Layer 2: Compiler & Runtime | `CONCEPT` | *Undecided (awaits RFC-0003)* | Hybrid AOT codegen, multi-carrier assembler, overlay precedence runtime, trace replay & dual-axis version lock |
 | `prototype/stdlib/` | Layer 3: Stdlib & Eng. Suite | `CONCEPT` | *Undecided (awaits RFC-0004)* | Explicit memory containers (`ExactStore`, `WorkingBuffer`, `SemanticMemory`, `TraceLog`), retries/Saga, sandbox, budgets |
 | `prototype/interface/` | Layer 4: Interface Toolchain | `CONCEPT` | *Undecided (awaits RFC-0005)* | Cognitive alignment adapters, MCP/API/binary bridges, Engineering Handoff Gate validator |

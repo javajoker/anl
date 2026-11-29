@@ -24,12 +24,14 @@ ANL establishes a strict architectural boundary between:
 [x] 1. Discussion  -->  [x] 2. Review  -->  [x] 3. Resolution (Requirements v1.0)
                                                     |
                                                     v
-[>] 4. Design (RFC-0001 ACCEPTED | Next: RFC-0002)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
+[>] 4. Design (RFC-0001 & RFC-0002 ACCEPTED | Next: prototype/core + RFC-0003)  -->  [ ] 5. Execution  -->  [ ] 6. Implementation
 ```
 
 - **Frozen Baseline**: [Requirements Baseline Resolution v1.0](./docs/en/01-requirements-baseline-v1.0.md)
-- **Accepted Design RFCs**: [`RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)
-- **Next Design Milestone**: `RFC-0002` — Core Formal Grammar, Type System & Canonical IR
+- **Accepted Design RFCs**:
+  - [`RFC-0001` — AI-Native Cognitive Paradigm & Core Language Characteristics](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md)
+  - [`RFC-0002` — Core Formal Grammar, Type System & Canonical IR](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md)
+- **Next Milestone**: Build `prototype/core/` validation prototype (Python, throwaway/rewritable) and advance to `RFC-0003` (Hybrid AOT Compiler & Multi-Carrier Assembly)
 
 ---
 
@@ -62,6 +64,7 @@ X-Modal Inputs (Natural Language / Legacy Code / Binaries / MCP / APIs)
 | Bilingual Precision Glossary | [`docs/en/02-glossary-and-terminology.md`](./docs/en/02-glossary-and-terminology.md) | [`docs/zh/02-glossary-and-terminology.md`](./docs/zh/02-glossary-and-terminology.md) | `BASELINE` |
 | Conceptual Architecture & Roadmap | [`docs/en/03-architecture-and-prototype-roadmap.md`](./docs/en/03-architecture-and-prototype-roadmap.md) | [`docs/zh/03-architecture-and-prototype-roadmap.md`](./docs/zh/03-architecture-and-prototype-roadmap.md) | `BASELINE` |
 | `RFC-0001`: AI-Native Paradigm & Characteristics | [`docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | [`docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md`](./docs/zh/rfcs/RFC-0001-ai-native-cognitive-paradigm.md) | `ACCEPTED` |
+| `RFC-0002`: Core Grammar, Type System & Canonical IR | [`docs/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/rfcs/RFC-0002-core-grammar-type-system-ir.md) | [`docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md`](./docs/zh/rfcs/RFC-0002-core-grammar-type-system-ir.md) | `ACCEPTED` |
 | Design RFCs Index | [`docs/rfcs/README.md`](./docs/rfcs/README.md) | — | `ACTIVE` |
 
 ---
