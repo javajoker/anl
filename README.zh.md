@@ -24,7 +24,7 @@ YAANL 在架构上清晰隔离以下四类能力：
 [x] 1. 讨论  -->  [x] 2. 评审  -->  [x] 3. 决议（需求基线 v1.0 已冻结）
                                                 |
                                                 v
-[x] 4. 设计（RFC-0001..0006 全部通过）  -->  [x] 5. 执行计划  -->  [>] 6. 原型实现（M1–M2 已完成）
+[x] 4. 设计（RFC-0001..0006 全部通过）  -->  [x] 5. 执行计划  -->  [>] 6. 原型实现（M1–M3 已完成）
 ```
 
 - **已冻结基线**：[需求基线决议 v1.0](./docs/zh/01-requirements-baseline-v1.0.md)（英文权威版：[`docs/en/01-requirements-baseline-v1.0.md`](./docs/en/01-requirements-baseline-v1.0.md)）
